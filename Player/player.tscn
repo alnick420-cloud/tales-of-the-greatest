@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://ceuc756doc3lj" path="res://Player/Sprites/Samurai/Idle.png" id="3_k53q1"]
 [ext_resource type="Texture2D" uid="uid://cgkiy2msjp6hm" path="res://Player/Sprites/Samurai/Walk.png" id="4_fhl08"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_vtle1"]
 atlas = ExtResource("2_gwnis")
 region = Rect2(0, 0, 128, 128)
@@ -181,8 +183,13 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=805699270]
 script = ExtResource("1_l8h54")
+SPEED = null
+GRAVITY = null
+TERMINAL_VELOCITY = null
+JUMP_STRENGTH = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1912135054]
+shape = SubResource("RectangleShape2D_gwnis")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1179548404]
 
@@ -192,7 +199,7 @@ script = ExtResource("1_l8h54")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1203537267]
 sprite_frames = SubResource("SpriteFrames_sm0op")
-animation = &"Moving"
+animation = &"Attacking"
 autoplay = "Idle"
 
 [node name="AttackBox" type="Area2D" parent="." unique_id=1182331002]

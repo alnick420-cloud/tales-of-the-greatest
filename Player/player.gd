@@ -4,6 +4,7 @@ extends CharacterBody2D
 @export var GRAVITY: int = 400
 @export var TERMINAL_VELOCITY: int = 600
 @export var JUMP_STRENGTH: int = -200
+@onready var player_stats: PlayerStats
 
 
 func _process(_delta: float) -> void:
@@ -34,4 +35,4 @@ func attack() -> void :
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if (body.is_in_group("Enemies")):
-		$StatsComponents.HEALTH -=1
+		player_stats.HEALTH -= 1
