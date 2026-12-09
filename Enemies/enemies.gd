@@ -1,0 +1,46 @@
+extends CharacterBody2D
+
+# values
+@export var speed: float = 67.0
+@export var gravity: float = 980.0
+@export var terminal_velocity: float = 500.0
+@export var health := 3
+var direction := Vector2.RIGHT
+
+func _physics_process(delta: float) -> void:
+
+		# set the enemy velo based on direction
+	velocity.x = direction.x * speed 
+	
+	# 2. Wall turn-around check
+	if $Flip/WallRay.is_colliding():
+		direction *= -1
+		$Flip/WallRay.target_position.x *= -1
+		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
+	
+	if $Flip/LedgeRay.is_colliding():
+		direction *= -1
+		$Flip/LedgeRay.target_position.x *= -1
+		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
+	
+	# 3. Gravity (runs only in the air)
+	if (not is_on_floor()):
+		velocity.y += gravity
+		velocity.y = min(terminal_velocity, velocity.y)
+	else:
+		velocity.y = 0.0
+	
+	# 4. Apply physics ALWAYS (un-indented outside the if-statement!)
+	move_and_slide()
+
+
+func _on_hitbox_area_entered(area: Area2D) -> void:
+	health -= 3
+	print("Enemy Health -1")
+
+	if (health <= 0) :
+		
+		print("Enemy Beaten!")
+		
+		queue_free()
+	
