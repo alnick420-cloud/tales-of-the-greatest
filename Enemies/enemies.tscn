@@ -1,43 +1,31 @@
 [gd_scene format=3 uid="uid://dofkffwfsaivj"]
 
 [ext_resource type="Script" uid="uid://1ky0iaw8dk1v" path="res://Enemies/enemies.gd" id="1_nn1jb"]
-[ext_resource type="Texture2D" uid="uid://dkf30qapyr5ln" path="res://Player/Sprites/Fighter/Walk.png" id="2_nn1jb"]
+[ext_resource type="Texture2D" uid="uid://d1oh1i6y8dij4" path="res://Enemies/Skeletons/Animations/Walk/PngFiles/Skeleton_walk-Sheet.png" id="2_e0ymx"]
 [ext_resource type="Texture2D" uid="uid://b2btt7er3i13" path="res://Player/Sprites/Shinobi/Walk.png" id="3_e0ymx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(31, 98)
+size = Vector2(38, 48)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_q5eq1"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(0, 0, 128, 128)
+atlas = ExtResource("2_e0ymx")
+region = Rect2(0, 0, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8fh2y"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(128, 0, 128, 128)
+atlas = ExtResource("2_e0ymx")
+region = Rect2(16, 0, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c141s"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(256, 0, 128, 128)
+atlas = ExtResource("2_e0ymx")
+region = Rect2(32, 0, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mtefl"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(384, 0, 128, 128)
+atlas = ExtResource("2_e0ymx")
+region = Rect2(48, 0, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4pgiw"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x58se"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(640, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_w7tej"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(768, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_t1xcl"]
-atlas = ExtResource("2_nn1jb")
-region = Rect2(896, 0, 128, 128)
+atlas = ExtResource("2_e0ymx")
+region = Rect2(64, 0, 16, 20)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pnlvw"]
 atlas = ExtResource("3_e0ymx")
@@ -88,15 +76,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4pgiw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x58se")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_w7tej")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_t1xcl")
 }],
 "loop": 1,
 "name": &"Idle",
@@ -133,7 +112,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(27, 84)
+size = Vector2(36, 47)
 
 [node name="GroundEnemy" type="CharacterBody2D" unique_id=1699281792 groups=["Hostiles"]]
 texture_filter = 1
@@ -141,24 +120,26 @@ collision_layer = 4
 script = ExtResource("1_nn1jb")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1904882022]
-position = Vector2(0.5, 61)
+texture_filter = 1
+position = Vector2(8, 49)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1417045575]
-position = Vector2(6, 45.5)
+position = Vector2(7.9999995, 51.5)
+scale = Vector2(2.5, 2.4499998)
 sprite_frames = SubResource("SpriteFrames_13qdw")
 animation = &"Idle"
 autoplay = "Idle"
 
 [node name="Flip" type="Node2D" parent="." unique_id=12260082]
 
-[node name="WallRay" type="RayCast2D" parent="Flip" unique_id=172126889]
-position = Vector2(0, 68)
-target_position = Vector2(27, 42)
-
 [node name="LedgeRay" type="RayCast2D" parent="Flip" unique_id=1881662922]
-position = Vector2(0, 68)
-target_position = Vector2(36, 0)
+position = Vector2(6, 46)
+target_position = Vector2(34, 19)
+
+[node name="WallRay" type="RayCast2D" parent="Flip" unique_id=172126889]
+position = Vector2(7, 46)
+target_position = Vector2(33, 0)
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=619189370]
 collision_layer = 0
@@ -166,7 +147,7 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1513555299]
 texture_filter = 1
-position = Vector2(0.5, 68)
+position = Vector2(8, 49.5)
 shape = SubResource("RectangleShape2D_13qdw")
 
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

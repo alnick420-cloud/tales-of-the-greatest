@@ -1,9 +1,94 @@
 [gd_scene format=3 uid="uid://d3bs0w5jq8lv8"]
 
-[ext_resource type="PackedScene" uid="uid://dofkffwfsaivj" path="res://Enemies/enemies.tscn" id="1_pbm4c"]
+[ext_resource type="Script" uid="uid://b0jgsofk5hdc5" path="res://Enemies/enemy_2.gd" id="1_qvsw4"]
+[ext_resource type="Texture2D" uid="uid://cq8udlqs7dl0v" path="res://Enemies/Bat & Snake/bat_and_snake/snake_spritesheet(64x64).png" id="3_1jrr1"]
 
-[node name="GroundEnemy" unique_id=1699281792 instance=ExtResource("1_pbm4c")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(48, 16)
 
-[node name="AnimatedSprite2D" parent="." index="1" unique_id=1417045575]
-animation = &"Idle  (enemy 2)"
-autoplay = "Idle  (enemy 2)"
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvsw4"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(0, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_csjqm"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(64, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1jrr1"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(128, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rtiul"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(192, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_by8t8"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(256, 256, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sesgi"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(320, 256, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qvsw4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_csjqm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1jrr1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rtiul")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_by8t8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sesgi")
+}],
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(48, 16)
+
+[node name="GroundEnemy2" type="CharacterBody2D" unique_id=831517878 groups=["Hostiles"]]
+texture_filter = 1
+collision_layer = 4
+script = ExtResource("1_qvsw4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1812432280]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1711633296]
+sprite_frames = SubResource("SpriteFrames_13qdw")
+animation = &"Idle"
+autoplay = "Idle"
+frame_progress = 0.89865804
+
+[node name="Flip" type="Node2D" parent="." unique_id=1275989004]
+position = Vector2(0, 12)
+
+[node name="LedgeRay" type="RayCast2D" parent="Flip" unique_id=1028371213]
+target_position = Vector2(35, 0)
+
+[node name="WallRay" type="RayCast2D" parent="Flip" unique_id=1979049005]
+target_position = Vector2(-32, -1)
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1812579127]
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1475875511]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
