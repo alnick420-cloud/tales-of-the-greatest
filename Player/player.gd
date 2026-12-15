@@ -4,35 +4,61 @@ extends CharacterBody2D
 @export var GRAVITY: int = 400
 @export var TERMINAL_VELOCITY: int = 600
 @export var JUMP_STRENGTH: int = -200
-@onready var player_stats: PlayerStats
+@onready var player_stats: = $PlayerStats
+@onready var combo_attack: ComboAttack = $ComboAttack
+@export var facing := 1
 
 
 func _process(_delta: float) -> void:
+	var direction := Input.get_axis("move_left", "move_right")
 	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * _delta
-
-	# Handle jump.
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		velocity.y = TERMINAL_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("ui_left", "ui_right")
-	if direction:
+	
+	if ($AnimationPlayer.is_playing()):
+		$Hitbox/CollisionShape2D.disabled = true
+	else :
+		$Hitbox/CollisionShape2D.disabled = false
+		
+	if direction != 0:
 		velocity.x = direction * SPEED
+		facing = int(direction)
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
-func attack() -> void :
-	if (Input.is_action_just_pressed("attack")):
-		$AnimatedSprite2D.play("Attacking")
-		$AttackBox/CollisionShape2D.disabled = false
-
-
+		
+	$AnimatedSprite2D.flip_h = facing < 0
+		
+	if (Input.is_action_just_pressed("jump") && is_on_floor()):
+		velocity.y = JUMP_STRENGTH
+		$JumpSFX.play()
+	
+	if (Input.is_action_just_pressed("attack") and is_on_floor()):
+		combo_attack.try_attack()
+		
+	if combo_attack.is_attacking:
+		$AnimatedSprite2D.visible = false
+		SPEED = 15
+		combo_attack.attack_box.scale.x = facing
+	else:
+		SPEED = 100
+		$AnimatedSprite2D.visible = true
+		$AnimatedSprite2D.flip_h = facing < 0
+	
+	if (not is_on_floor()):
+		velocity.y += GRAVITY * _delta
+		velocity.y = min(velocity.y, TERMINAL_VELOCITY)
+		
 	move_and_slide()
+	
+	if (velocity.x != 0):
+		$AnimatedSprite2D.animation = "Moving"
+	else :
+		$AnimatedSprite2D.animation = "Idle" 
+	
+	var camera = get_viewport().get_camera_2d()
+	
+	if (position.y > camera.limit_bottom):
+		get_tree().quit()
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if (body.is_in_group("Enemies")):
-		player_stats.HEALTH -= 1
+		player_stats.take_damage(1)
