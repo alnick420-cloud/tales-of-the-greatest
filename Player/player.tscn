@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cxo8gj65crca0" path="res://Player/Sprites/Samurai/Jump.png" id="6_5htga"]
 [ext_resource type="Script" uid="uid://da3wdwowamajr" path="res://Player/AttackBox.gd" id="7_apopc"]
 [ext_resource type="Texture2D" uid="uid://cygynaa7pgu15" path="res://Player/Sprites/Samurai/Attack_3.png" id="7_x3vf3"]
-[ext_resource type="Script" uid="uid://vxkq1pwfdlhr" path="res://Player/combo.gd" id="8_od3ui"]
+[ext_resource type="Script" uid="uid://civjy30ckm6ht" path="res://Player/combo.gd" id="8_od3ui"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
 size = Vector2(31, 71)
