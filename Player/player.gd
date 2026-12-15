@@ -5,12 +5,12 @@ extends CharacterBody2D
 @export var TERMINAL_VELOCITY: int = 600
 @export var JUMP_STRENGTH: int = -200
 @onready var player_stats: = $PlayerStats
-@onready var combo_attack: = $Combo
-
+@onready var combo_attack: ComboAttack = $ComboAttack
+@export var facing := 1
 
 
 func _process(_delta: float) -> void:
-	attack()
+	var direction := Input.get_axis("move_left", "move_right")
 	# Add the gravity.
 	
 	if ($AnimationPlayer.is_playing()):
@@ -18,27 +18,34 @@ func _process(_delta: float) -> void:
 	else :
 		$Hitbox/CollisionShape2D.disabled = false
 		
-	var direction: Vector2
-	
-	if (Input.is_action_pressed("move_left")):
-		direction = Vector2(-1,0)
-		$AnimatedSprite2D.flip_h = true
-		$AttackBox.scale.x = -1
+	if direction != 0:
+		velocity.x = direction * SPEED
+		facing = int(direction)
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
-	elif (Input.is_action_pressed("move_right")):
-		direction = Vector2(1,0)
-		$AnimatedSprite2D.flip_h = false
-		$AttackBox.scale.x = 1
+	$AnimatedSprite2D.flip_h = facing < 0
 		
 	if (Input.is_action_just_pressed("jump") && is_on_floor()):
 		velocity.y = JUMP_STRENGTH
 		$JumpSFX.play()
+	
+	if (Input.is_action_just_pressed("attack") and is_on_floor()):
+		combo_attack.try_attack()
 		
+	if combo_attack.is_attacking:
+		$AnimatedSprite2D.visible = false
+		SPEED = 20
+		combo_attack.attack_box.scale.x = facing
+	else:
+		SPEED = 100
+		$AnimatedSprite2D.visible = true
+		$AnimatedSprite2D.flip_h = facing < 0
+	
 	if (not is_on_floor()):
 		velocity.y += GRAVITY * _delta
 		velocity.y = min(velocity.y, TERMINAL_VELOCITY)
 		
-	velocity.x = direction.x * SPEED
 	move_and_slide()
 	
 	if (velocity.x != 0):
@@ -51,15 +58,6 @@ func _process(_delta: float) -> void:
 	if (position.y > camera.limit_bottom):
 		get_tree().quit()
 
-func attack() -> void :
-	if (Input.is_action_just_pressed("attack")):
-		$AttackBox/AnimatedSprite2D.play("Attacking1")
-		$AttackBox/CollisionShape2D.disabled = false
-		$AttackBox.visible = true
-
-func _on_animated_sprite_2d_animation_finished() -> void:
-	$AttackBox/CollisionShape2D.disabled = true
-	$AttackBox.visible = false
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if (body.is_in_group("Enemies")):
