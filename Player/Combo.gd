@@ -10,7 +10,7 @@ const COMBO := [
 ]
 
 @export var attack_box: AttackBox
-@export var combo_window:= 0.5
+@export var combo_window:= 0.4
 
 var is_attacking := false
 var combo_step := 0

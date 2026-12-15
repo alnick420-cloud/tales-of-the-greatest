@@ -35,7 +35,7 @@ func _process(_delta: float) -> void:
 		
 	if combo_attack.is_attacking:
 		$AnimatedSprite2D.visible = false
-		SPEED = 20
+		SPEED = 15
 		combo_attack.attack_box.scale.x = facing
 	else:
 		SPEED = 100
