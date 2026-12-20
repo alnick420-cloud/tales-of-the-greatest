@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://bwebhdpobcc4l" path="res://Player/player.gd" id="1_l8h54"]
 [ext_resource type="Texture2D" uid="uid://ceuc756doc3lj" path="res://Player/Sprites/Samurai/Idle.png" id="3_k53q1"]
-[ext_resource type="Texture2D" uid="uid://cilejm87kaxeh" path="res://assets/Player/Samurai/Dash1.png" id="3_x3vf3"]
-[ext_resource type="Texture2D" uid="uid://gpyh3pvn8hts" path="res://assets/Player/Samurai/DashSmoke.png" id="4_5htga"]
 [ext_resource type="Texture2D" uid="uid://cru0r7lvmauc8" path="res://Player/Sprites/Samurai/Hurt.png" id="4_apopc"]
 [ext_resource type="Texture2D" uid="uid://cgkiy2msjp6hm" path="res://Player/Sprites/Samurai/Walk.png" id="4_fhl08"]
 [ext_resource type="Texture2D" uid="uid://f40xmesye635" path="res://Player/Sprites/Samurai/Attack_1.png" id="5_od3ui"]
@@ -20,43 +18,33 @@ size = Vector2(31, 71)
 size = Vector2(22, 71)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5htga"]
-atlas = ExtResource("3_x3vf3")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ynux"]
-atlas = ExtResource("3_x3vf3")
 region = Rect2(128, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_d30e8"]
-atlas = ExtResource("3_x3vf3")
 region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6pogt"]
-atlas = ExtResource("3_x3vf3")
 region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ie76m"]
-atlas = ExtResource("3_x3vf3")
 region = Rect2(512, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1l10g"]
-atlas = ExtResource("4_5htga")
 region = Rect2(768, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6rl0i"]
-atlas = ExtResource("4_5htga")
 region = Rect2(640, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7x5p2"]
-atlas = ExtResource("4_5htga")
 region = Rect2(512, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6eb1q"]
-atlas = ExtResource("4_5htga")
 region = Rect2(384, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wvbyc"]
-atlas = ExtResource("4_5htga")
 region = Rect2(256, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dy65m"]
@@ -443,7 +431,8 @@ _data = {
 &"Moving": SubResource("Animation_efx54")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=805699270]
+[node name="Player" type="CharacterBody2D" unique_id=805699270 groups=["Player"]]
+collision_layer = 5
 script = ExtResource("1_l8h54")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1912135054]
@@ -452,7 +441,7 @@ shape = SubResource("RectangleShape2D_gwnis")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1179548404]
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=911579534]
+[node name="Hitbox" type="Area2D" parent="." unique_id=911579534 groups=["Player"]]
 collision_layer = 0
 collision_mask = 4
 

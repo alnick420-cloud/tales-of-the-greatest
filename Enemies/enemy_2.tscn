@@ -1,10 +1,34 @@
-[gd_scene format=3 uid="uid://d3bs0w5jq8lv8"]
+[gd_scene format=3 uid="uid://yyuwpu6so5g"]
 
 [ext_resource type="Script" uid="uid://b0jgsofk5hdc5" path="res://Enemies/enemy_2.gd" id="1_qvsw4"]
 [ext_resource type="Texture2D" uid="uid://cq8udlqs7dl0v" path="res://Enemies/Bat & Snake/bat_and_snake/snake_spritesheet(64x64).png" id="3_1jrr1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(48, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjhdv"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(0, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qnm5v"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(64, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4a6qe"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(128, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cfo87"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(192, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cs366"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(256, 320, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkhmt"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(320, 320, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvsw4"]
 atlas = ExtResource("3_1jrr1")
@@ -32,6 +56,29 @@ region = Rect2(320, 256, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_13qdw"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjhdv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qnm5v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4a6qe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cfo87")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cs366")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkhmt")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qvsw4")
@@ -72,16 +119,17 @@ shape = SubResource("RectangleShape2D_xrivr")
 sprite_frames = SubResource("SpriteFrames_13qdw")
 animation = &"Idle"
 autoplay = "Idle"
-frame_progress = 0.89865804
 
 [node name="Flip" type="Node2D" parent="." unique_id=1275989004]
 position = Vector2(0, 12)
 
-[node name="LedgeRay" type="RayCast2D" parent="Flip" unique_id=1028371213]
-target_position = Vector2(35, 0)
+[node name="WallRay" type="RayCast2D" parent="Flip" unique_id=1028371213 groups=["Hostiles"]]
+target_position = Vector2(-40, 6)
+collision_mask = 5
 
-[node name="WallRay" type="RayCast2D" parent="Flip" unique_id=1979049005]
-target_position = Vector2(-32, -1)
+[node name="EnemyRay" type="RayCast2D" parent="Flip" unique_id=1979049005]
+target_position = Vector2(-46, 0)
+collide_with_areas = true
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=1812579127]
 collision_layer = 0
