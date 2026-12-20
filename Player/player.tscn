@@ -12,13 +12,16 @@
 [ext_resource type="Script" uid="uid://civjy30ckm6ht" path="res://Player/Combo.gd" id="8_od3ui"]
 [ext_resource type="Texture2D" uid="uid://qa8slxifltor" path="res://assets/Player/Main/_AttackNoMovement.png" id="9_apopc"]
 [ext_resource type="Texture2D" uid="uid://ceskby5y6hi80" path="res://assets/Player/Main/_AttackComboNoMovement.png" id="10_5htga"]
+[ext_resource type="Script" uid="uid://du8qowq32xvsv" path="res://Player/attack_box_2.gd" id="12_gu6f8"]
+[ext_resource type="Texture2D" uid="uid://doso2exlacyug" path="res://assets/Player/Main/_Attack2NoMovement.png" id="12_lfmf2"]
 [ext_resource type="Script" uid="uid://b8grhx1d0x3dp" path="res://Player/player_stats.gd" id="13_p5o4e"]
+[ext_resource type="Script" uid="uid://cmyxwo838ma6w" path="res://Player/combo_attack_2.gd" id="14_dkpta"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
-size = Vector2(20, 39)
+size = Vector2(23, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5gqc1"]
-size = Vector2(15, 37)
+size = Vector2(19, 49)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_o28un"]
 atlas = ExtResource("2_5htga")
@@ -333,6 +336,46 @@ region = Rect2(960, 0, 120, 80)
 atlas = ExtResource("10_5htga")
 region = Rect2(1080, 0, 120, 80)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvbbp"]
+atlas = ExtResource("12_lfmf2")
+region = Rect2(0, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7v2uk"]
+atlas = ExtResource("12_lfmf2")
+region = Rect2(120, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6nl3"]
+atlas = ExtResource("12_lfmf2")
+region = Rect2(240, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hx1r"]
+atlas = ExtResource("12_lfmf2")
+region = Rect2(360, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qas3k"]
+atlas = ExtResource("12_lfmf2")
+region = Rect2(480, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ntwt4"]
+atlas = ExtResource("12_lfmf2")
+region = Rect2(600, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdg72"]
+atlas = ExtResource("9_apopc")
+region = Rect2(0, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qpoj2"]
+atlas = ExtResource("9_apopc")
+region = Rect2(120, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3e3ym"]
+atlas = ExtResource("9_apopc")
+region = Rect2(240, 0, 120, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdkl3"]
+atlas = ExtResource("9_apopc")
+region = Rect2(360, 0, 120, 80)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_vj4vo"]
 animations = [{
 "frames": [{
@@ -374,6 +417,46 @@ animations = [{
 "loop": 0,
 "name": &"Attacking2",
 "speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uvbbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7v2uk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6nl3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hx1r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qas3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ntwt4")
+}],
+"loop": 0,
+"name": &"AttackingA1",
+"speed": 14.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdg72")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qpoj2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3e3ym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdkl3")
+}],
+"loop": 0,
+"name": &"AttackingA2",
+"speed": 14.0
 }]
 
 [sub_resource type="Animation" id="Animation_76lrf"]
@@ -392,15 +475,9 @@ _data = {
 collision_layer = 5
 collision_mask = 3
 script = ExtResource("1_l8h54")
-SPEED = null
-GRAVITY = null
-TERMINAL_VELOCITY = null
-JUMP_STRENGTH = null
-facing = null
-kindness = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1912135054]
-position = Vector2(-5, 20.5)
+position = Vector2(-6.5, 15)
 shape = SubResource("RectangleShape2D_gwnis")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1179548404]
@@ -410,11 +487,12 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=255350044]
-position = Vector2(-5.5, 21.5)
+position = Vector2(-6.5, 15.5)
 shape = SubResource("RectangleShape2D_5gqc1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1203537267]
-position = Vector2(-5, 0)
+position = Vector2(-5, -12.000001)
+scale = Vector2(1.3, 1.3)
 sprite_frames = SubResource("SpriteFrames_sm0op")
 animation = &"Jumping"
 autoplay = "Idle"
@@ -431,8 +509,27 @@ shape = SubResource("CapsuleShape2D_gwnis")
 disabled = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackBox" unique_id=1272150173]
+position = Vector2(0, -12.000001)
+scale = Vector2(1.3, 1.3)
 sprite_frames = SubResource("SpriteFrames_vj4vo")
 animation = &"Attacking2"
+
+[node name="AttackBox2" type="Area2D" parent="." unique_id=1061800147]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("12_gu6f8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackBox2" unique_id=2013379797]
+position = Vector2(23, 24)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_gwnis")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackBox2" unique_id=233008028]
+position = Vector2(0, -12.000001)
+scale = Vector2(1.3, 1.3)
+sprite_frames = SubResource("SpriteFrames_vj4vo")
+animation = &"AttackingA1"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=166972702]
 libraries/ = SubResource("AnimationLibrary_755ss")
@@ -443,6 +540,10 @@ autoplay = &"Idle"
 [node name="ComboAttack" type="Node" parent="." unique_id=166609672 node_paths=PackedStringArray("attack_box")]
 script = ExtResource("8_od3ui")
 attack_box = NodePath("../AttackBox")
+
+[node name="ComboAttack2" type="Node" parent="." unique_id=38716144 node_paths=PackedStringArray("attack_box")]
+script = ExtResource("14_dkpta")
+attack_box = NodePath("../AttackBox2")
 
 [node name="PlayerStats" type="Node" parent="." unique_id=1467838410]
 script = ExtResource("13_p5o4e")

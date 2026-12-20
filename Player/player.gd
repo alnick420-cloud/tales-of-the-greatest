@@ -6,6 +6,7 @@ extends CharacterBody2D
 @export var JUMP_STRENGTH: int = -200
 @onready var player_stats: PlayerStats = $PlayerStats
 @onready var combo_attack: ComboAttack = $ComboAttack
+@onready var combo_attack2: ComboAttack2 = $ComboAttack2
 @export var facing := 1
 @export var kindness := 20
 
@@ -25,13 +26,17 @@ func _process(_delta: float) -> void:
 		velocity.y = JUMP_STRENGTH
 		$JumpSFX.play()
 	
-	if (Input.is_action_just_pressed("attack") and is_on_floor()):
+	if (Input.is_action_just_pressed("attack") and is_on_floor() and combo_attack2.is_attacking == false):
 		combo_attack.try_attack()
 		
-	if combo_attack.is_attacking:
+	if (Input.is_action_just_pressed("attack2") and is_on_floor() and combo_attack.is_attacking == false):
+		combo_attack2.try_attack()
+		
+	if combo_attack.is_attacking || combo_attack2.is_attacking:
 		$AnimatedSprite2D.visible = false
 		SPEED = 15
 		combo_attack.attack_box.scale.x = facing
+		combo_attack2.attack_box.scale.x = facing
 	else:
 		SPEED = 100
 		$AnimatedSprite2D.visible = true
