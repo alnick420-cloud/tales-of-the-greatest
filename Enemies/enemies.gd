@@ -39,8 +39,8 @@ func _physics_process(delta: float) -> void:
 	# 4. Apply physics ALWAYS (un-indented outside the if-statement!)
 	move_and_slide()
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
-	health -= 10
+func _on_hitbox_area_entered(_area: Area2D) -> void:
+	health -= 3
 	print("Enemy Health -1")
 
 	if (health <= 0) :
