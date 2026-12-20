@@ -694,7 +694,7 @@ sources/0 = SubResource("TileSetAtlasSource_lquwl")
 collision_layer = 2
 
 [node name="Enemies" parent="." unique_id=1699281792 instance=ExtResource("2_0xm2m")]
-position = Vector2(176, -32)
+position = Vector2(132, -25)
 
 [node name="GroundEnemy2" parent="." unique_id=831517878 instance=ExtResource("3_7mycd")]
 position = Vector2(151, 42)
@@ -704,5 +704,4 @@ tile_map_data = PackedByteArray("AAD9/wQAAAAVAA0AAAD+/wQAAAAWAA0AAAD//wUAAAAXAA0
 tile_set = SubResource("TileSet_h2yge")
 
 [node name="InvisibleTileMap" parent="." unique_id=410730391 instance=ExtResource("5_lquwl")]
-visible = false
-tile_map_data = PackedByteArray("AAADAAMAAAABAAAAAAAQAAMAAAABAAAAAAA=")
+tile_map_data = PackedByteArray("AAADAAMAAAABAAAAAAAQAAMAAAABAAAAAAAQAAIAAAABAAAAAAA=")

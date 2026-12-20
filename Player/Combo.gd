@@ -3,7 +3,7 @@ class_name ComboAttack extends Node
 signal attack_started(step: int)
 signal attack_finished
 
-@export var COMBO: Array[Dictionary] = [
+@export var combo: Array[Dictionary] = [
 	{"anim": "Attacking1", "damage": 1, "hit_start": 1, "hit_end": 3},
 	{"anim": "Attacking2", "damage": 2, "hit_start": 2, "hit_end": 4},
 ]
@@ -31,6 +31,7 @@ func _ready() -> void:
 	
 
 func try_attack() -> void:
+	print("try_attack, is_attacking = ", is_attacking)
 	if is_attacking:
 		attack_queued = true
 	else:
@@ -45,7 +46,7 @@ func _start() -> void:
 	is_attacking = true
 	attack_queued = false
 	_timer.stop()
-	var step = COMBO[combo_step]
+	var step = combo[combo_step]
 	attack_box.damage = step.damage
 	_sprite.visible = true
 	_sprite.play(step.anim)
@@ -54,16 +55,16 @@ func _start() -> void:
 func _on_frame_changed() -> void:
 	if not is_attacking:
 		return
-	var step = COMBO[combo_step]
+	var step = combo[combo_step]
 	var active: bool = _sprite.frame >= step.hit_start and _sprite.frame <= step.hit_end
-	_shape.set_deferred("disable", not active)
+	_shape.set_deferred("disabled", not active)
 
 func _on_animation_finished() -> void:
 	_end_hit()
 	is_attacking = false
 	attack_finished.emit()
 	combo_step += 1
-	if combo_step >= COMBO.size():
+	if combo_step >= combo.size():
 		_reset()
 	elif attack_queued:
 		_start()

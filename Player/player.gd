@@ -11,7 +11,6 @@ extends CharacterBody2D
 
 func _process(_delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
-	# Add the gravity.
 	
 	if ($AnimationPlayer.is_playing()):
 		$Hitbox/CollisionShape2D.disabled = true
@@ -47,6 +46,12 @@ func _process(_delta: float) -> void:
 		velocity.y = min(velocity.y, TERMINAL_VELOCITY)
 		
 	move_and_slide()
+	
+	if velocity.y > 0 && not is_on_floor():
+		$AnimatedSprite2D.animation = "Jumping"
+		
+	elif velocity.y < 0 && not is_on_floor():
+		$AnimatedSprite2D.animation = "Falling"
 	
 	if (velocity.x != 0):
 		$AnimatedSprite2D.animation = "Moving"
