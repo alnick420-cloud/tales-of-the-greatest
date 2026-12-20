@@ -54,6 +54,7 @@ func _process(_delta: float) -> void:
 		$AnimatedSprite2D.animation = "Idle" 
 	
 	var camera = get_viewport().get_camera_2d()
+
 	
 	if (position.y > camera.limit_bottom):
 		get_tree().quit()

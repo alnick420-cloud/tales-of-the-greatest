@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 # values
 @export var speed: float = 67.0
-@export var gravity: float = 980.0
+@export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
 @export var health := 3
 var direction := Vector2.LEFT
