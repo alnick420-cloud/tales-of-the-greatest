@@ -4,18 +4,14 @@ extends CharacterBody2D
 @export var GRAVITY: int = 400
 @export var TERMINAL_VELOCITY: int = 600
 @export var JUMP_STRENGTH: int = -200
-@onready var player_stats: = $PlayerStats
+@onready var player_stats: PlayerStats = $PlayerStats
 @onready var combo_attack: ComboAttack = $ComboAttack
 @export var facing := 1
+@export var kindness := 20
 
 
 func _process(_delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
-	
-	if ($AnimationPlayer.is_playing()):
-		$Hitbox/CollisionShape2D.disabled = true
-	else :
-		$Hitbox/CollisionShape2D.disabled = false
 		
 	if direction != 0:
 		velocity.x = direction * SPEED
@@ -63,8 +59,3 @@ func _process(_delta: float) -> void:
 	
 	if (position.y > camera.limit_bottom):
 		get_tree().quit()
-
-
-func _on_hitbox_body_entered(body: Node2D) -> void:
-	if (body.is_in_group("Enemies")):
-		player_stats.take_damage(1)

@@ -8,7 +8,7 @@ extends CharacterBody2D
 var attacking := false
 var direction := Vector2.LEFT
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 
 		# set the enemy velo based on direction
 	velocity.x = direction.x * speed 

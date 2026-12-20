@@ -704,4 +704,5 @@ tile_map_data = PackedByteArray("AAD9/wQAAAAVAA0AAAD+/wQAAAAWAA0AAAD//wUAAAAXAA0
 tile_set = SubResource("TileSet_h2yge")
 
 [node name="InvisibleTileMap" parent="." unique_id=410730391 instance=ExtResource("5_lquwl")]
+visible = false
 tile_map_data = PackedByteArray("AAADAAMAAAABAAAAAAAQAAMAAAABAAAAAAAQAAIAAAABAAAAAAA=")

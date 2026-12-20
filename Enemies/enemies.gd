@@ -8,7 +8,7 @@ extends CharacterBody2D
 var attacking := false
 var direction := Vector2.RIGHT
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 
 		# set the enemy velo based on direction
 	velocity.x = direction.x * speed 
@@ -40,7 +40,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_hitbox_area_entered(_area: Area2D) -> void:
-	health -= 3
+	health -= 1
 	print("Enemy Health -1")
 
 	if (health <= 0) :

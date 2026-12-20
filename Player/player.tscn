@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://civjy30ckm6ht" path="res://Player/Combo.gd" id="8_od3ui"]
 [ext_resource type="Texture2D" uid="uid://qa8slxifltor" path="res://assets/Player/Main/_AttackNoMovement.png" id="9_apopc"]
 [ext_resource type="Texture2D" uid="uid://ceskby5y6hi80" path="res://assets/Player/Main/_AttackComboNoMovement.png" id="10_5htga"]
+[ext_resource type="Script" uid="uid://b8grhx1d0x3dp" path="res://Player/player_stats.gd" id="13_p5o4e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
 size = Vector2(20, 39)
@@ -391,9 +392,14 @@ _data = {
 collision_layer = 5
 collision_mask = 3
 script = ExtResource("1_l8h54")
+SPEED = null
+GRAVITY = null
+TERMINAL_VELOCITY = null
+JUMP_STRENGTH = null
+facing = null
+kindness = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1912135054]
-visible = false
 position = Vector2(-5, 20.5)
 shape = SubResource("RectangleShape2D_gwnis")
 
@@ -437,3 +443,6 @@ autoplay = &"Idle"
 [node name="ComboAttack" type="Node" parent="." unique_id=166609672 node_paths=PackedStringArray("attack_box")]
 script = ExtResource("8_od3ui")
 attack_box = NodePath("../AttackBox")
+
+[node name="PlayerStats" type="Node" parent="." unique_id=1467838410]
+script = ExtResource("13_p5o4e")
