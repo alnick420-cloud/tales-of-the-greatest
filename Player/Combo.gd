@@ -3,14 +3,13 @@ class_name ComboAttack extends Node
 signal attack_started(step: int)
 signal attack_finished
 
-const COMBO := [
-	{"anim": "Attacking1", "damage": 1, "hit_start": 3, "hit_end": 5},
-	{"anim": "Attacking2", "damage": 1, "hit_start": 1, "hit_end": 2},
-	{"anim": "Attacking3", "damage": 2, "hit_start": 1, "hit_end": 2}
+@export var COMBO: Array[Dictionary] = [
+	{"anim": "Attacking1", "damage": 1, "hit_start": 1, "hit_end": 3},
+	{"anim": "Attacking2", "damage": 2, "hit_start": 2, "hit_end": 4},
 ]
 
 @export var attack_box: AttackBox
-@export var combo_window:= 0.4
+@export var combo_window:= 0.3
 
 var is_attacking := false
 var combo_step := 0
