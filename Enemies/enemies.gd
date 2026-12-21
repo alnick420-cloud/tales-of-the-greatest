@@ -17,6 +17,7 @@ func _physics_process(_delta: float) -> void:
 	if $Flip/LedgeRay.is_colliding():
 		direction *= -1
 		$Flip/LedgeRay.target_position.x *= -1
+		$Flip/EnemyRay.target_position.x *= -1
 		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
 	
 	# Detects enemy position and attack if collided
