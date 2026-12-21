@@ -27,6 +27,8 @@ window/stretch/mode="canvas_items"
 
 Hostiles=""
 Player=""
+NPC=""
+Shopkeeper=""
 
 [input]
 

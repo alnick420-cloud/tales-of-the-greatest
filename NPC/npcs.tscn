@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bwpwdbbs1isn5"]
 
-[ext_resource type="Script" uid="uid://1ky0iaw8dk1v" path="res://Enemies/enemies.gd" id="1_0f37c"]
+[ext_resource type="Script" uid="uid://cn18fvqkx2ynl" path="res://NPC/npc.gd" id="1_0f37c"]
 [ext_resource type="Texture2D" uid="uid://vvhu10d8skt2" path="res://Enemies/Skeletons/Animations/Attack/Png_Files/Skeleton_Attack-Sheet.png" id="2_7w3mq"]
 [ext_resource type="Texture2D" uid="uid://d1oh1i6y8dij4" path="res://Enemies/Skeletons/Animations/Walk/PngFiles/Skeleton_walk-Sheet.png" id="3_87rhp"]
 
@@ -93,7 +93,7 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(36, 47)
 
-[node name="NPCs" type="CharacterBody2D" unique_id=1699281792 groups=["Hostiles"]]
+[node name="NPC" type="CharacterBody2D" unique_id=1699281792 groups=["NPC"]]
 texture_filter = 1
 collision_layer = 2
 collision_mask = 5

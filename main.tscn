@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cjmp3hbueagb2" path="res://Levels/map.tscn" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dtolcb40caoyw" path="res://assets/Map/Tileset Scroller - Summer/Tiles_Summer.png" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://c1ixhbjsy2wfx" path="res://assets/Map/InvisibleTileMap.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://bwpwdbbs1isn5" path="res://NPC/npcs.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://btt8jfo18y5ps" path="res://Shopkeeper/shopkeeper.tscn" id="8_5vw27"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("4_1bvp3")
@@ -706,3 +708,7 @@ tile_set = SubResource("TileSet_h2yge")
 [node name="InvisibleTileMap" parent="." unique_id=410730391 instance=ExtResource("5_lquwl")]
 visible = false
 tile_map_data = PackedByteArray("AAADAAMAAAABAAAAAAAQAAMAAAABAAAAAAAQAAIAAAABAAAAAAA=")
+
+[node name="NPC" parent="." unique_id=217785240 instance=ExtResource("7_272bh")]
+
+[node name="Shopkeeper" parent="." unique_id=599388898 instance=ExtResource("8_5vw27")]
