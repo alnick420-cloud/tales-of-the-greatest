@@ -1,13 +1,16 @@
 extends CharacterBody2D
 
 # values
-@export var hostile:= true
+@export var hostile:= false
 @export var speed: float = 0.0
 @export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
 @export var health := 3
 var attacking := false
 var direction := Vector2.RIGHT
+
+func is_hostile():
+	hostile = true
 
 func _physics_process(_delta: float) -> void:
 
