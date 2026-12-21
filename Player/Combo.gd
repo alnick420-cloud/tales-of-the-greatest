@@ -2,6 +2,7 @@ class_name ComboAttack extends Node
 
 signal attack_started(step: int)
 signal attack_finished
+@export var player_stats: PlayerStats 
 
 @export var combo: Array[Dictionary] = [
 	{"anim": "Attacking1", "damage": 1, "hit_start": 1, "hit_end": 3},

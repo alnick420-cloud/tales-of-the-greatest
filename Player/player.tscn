@@ -439,7 +439,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"AttackingA1",
-"speed": 14.0
+"speed": 6.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -456,7 +456,7 @@ animations = [{
 }],
 "loop": 0,
 "name": &"AttackingA2",
-"speed": 14.0
+"speed": 6.0
 }]
 
 [sub_resource type="Animation" id="Animation_76lrf"]
@@ -537,8 +537,9 @@ autoplay = &"Idle"
 
 [node name="JumpSFX" type="AudioStreamPlayer2D" parent="." unique_id=683745772]
 
-[node name="ComboAttack" type="Node" parent="." unique_id=166609672 node_paths=PackedStringArray("attack_box")]
+[node name="ComboAttack" type="Node" parent="." unique_id=166609672 node_paths=PackedStringArray("player_stats", "attack_box")]
 script = ExtResource("8_od3ui")
+player_stats = NodePath("../PlayerStats")
 attack_box = NodePath("../AttackBox")
 
 [node name="ComboAttack2" type="Node" parent="." unique_id=38716144 node_paths=PackedStringArray("attack_box")]
