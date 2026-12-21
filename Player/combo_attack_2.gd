@@ -2,9 +2,10 @@ class_name ComboAttack2 extends Node
 
 signal attack_started(step: int)
 signal attack_finished
+@export var player_stats: PlayerStats 
 
 @export var combo: Array[Dictionary] = [
-	{"anim": "AttackingA1", "damage": 2, "hit_start": 2, "hit_end": 3},
+	{"anim": "AttackingA1", "damage": 1.7, "hit_start": 2, "hit_end": 3},
 	{"anim": "AttackingA2", "damage": 3, "hit_start": 2, "hit_end": 4},
 ]
 
@@ -14,6 +15,7 @@ signal attack_finished
 var is_attacking := false
 var combo_step := 0
 var attack_queued := false
+var current_damage:int
 
 var _sprite: AnimatedSprite2D
 var _shape: CollisionShape2D
@@ -47,7 +49,8 @@ func _start() -> void:
 	attack_queued = false
 	_timer.stop()
 	var step = combo[combo_step]
-	attack_box.damage = step.damage
+	attack_box.damage = step.damage * player_stats.attack_damage
+	print("Current Hit Damage: ", attack_box.damage)
 	_sprite.visible = true
 	_sprite.play(step.anim)
 	attack_started.emit(combo_step)

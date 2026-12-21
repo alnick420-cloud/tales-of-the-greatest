@@ -542,8 +542,9 @@ script = ExtResource("8_od3ui")
 player_stats = NodePath("../PlayerStats")
 attack_box = NodePath("../AttackBox")
 
-[node name="ComboAttack2" type="Node" parent="." unique_id=38716144 node_paths=PackedStringArray("attack_box")]
+[node name="ComboAttack2" type="Node" parent="." unique_id=38716144 node_paths=PackedStringArray("player_stats", "attack_box")]
 script = ExtResource("14_dkpta")
+player_stats = NodePath("../PlayerStats")
 attack_box = NodePath("../AttackBox2")
 
 [node name="PlayerStats" type="Node" parent="." unique_id=1467838410]

@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var speed: float = 67.0
 @export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
-@export var health := 10
+@export var health := 100
 var attacking := false
 var direction := Vector2.RIGHT
 
@@ -43,8 +43,8 @@ func _physics_process(_delta: float) -> void:
 
 func _on_hitbox_area_entered(_area: Area2D) -> void:
 	
-	health -= 1
-	print("Enemy Health -1")
+	health -= 10
+	print("Enemy Health -10")
 
 	if (health <= 0) :
 		
