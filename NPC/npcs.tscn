@@ -102,6 +102,7 @@ animations = [{
 size = Vector2(20, 49)
 
 [node name="NPC" type="CharacterBody2D" unique_id=1520402596]
+texture_filter = 1
 script = ExtResource("1_hhp8s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525345883]

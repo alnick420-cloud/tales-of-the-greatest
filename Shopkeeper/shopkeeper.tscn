@@ -159,6 +159,7 @@ animations = [{
 size = Vector2(43, 39)
 
 [node name="Shopkeeper" type="StaticBody2D" unique_id=599388898 groups=["Shopkeeper"]]
+texture_filter = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1013381977]
 sprite_frames = SubResource("SpriteFrames_0f37c")

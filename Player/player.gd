@@ -46,20 +46,9 @@ func _process(_delta: float) -> void:
 		velocity.y = min(velocity.y, TERMINAL_VELOCITY)
 		
 	move_and_slide()
-	
-	if velocity.y > 0:
-		$AnimatedSprite2D.animation = "Jumping"
-		
-	elif velocity.y < 0:
-		$AnimatedSprite2D.animation = "Falling"
-	
-	if (velocity.x != 0):
-		$AnimatedSprite2D.animation = "Moving"
-	else :
-		$AnimatedSprite2D.animation = "Idle" 
+	jumping_animation()
 	
 	var camera = get_viewport().get_camera_2d()
-
 	
 	if (position.y > camera.limit_bottom):
 		get_tree().quit()
@@ -68,3 +57,16 @@ func _process(_delta: float) -> void:
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if (body.is_in_group("Hostiles")):
 		player_stats.take_damage(1)
+
+func jumping_animation() -> void:
+	if not is_on_floor():
+		if velocity.y < 0:
+			$AnimatedSprite2D.play("Jumping")
+		
+		else:
+			$AnimatedSprite2D.play("Falling")
+	
+	elif (velocity.x != 0):
+		$AnimatedSprite2D.play("Moving")
+	else :
+		$AnimatedSprite2D.play("Idle") 

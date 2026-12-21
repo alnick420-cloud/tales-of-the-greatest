@@ -696,5 +696,6 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_borke")
 
 [node name="Map" type="TileMapLayer" unique_id=1160217198]
+texture_filter = 1
 tile_set = SubResource("TileSet_n3ey2")
 script = ExtResource("1_n3ey2")
