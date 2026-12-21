@@ -47,10 +47,10 @@ func _process(_delta: float) -> void:
 		
 	move_and_slide()
 	
-	if velocity.y > 0 && not is_on_floor():
+	if velocity.y > 0:
 		$AnimatedSprite2D.animation = "Jumping"
 		
-	elif velocity.y < 0 && not is_on_floor():
+	elif velocity.y < 0:
 		$AnimatedSprite2D.animation = "Falling"
 	
 	if (velocity.x != 0):
