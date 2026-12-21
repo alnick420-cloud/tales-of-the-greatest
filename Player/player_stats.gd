@@ -7,7 +7,7 @@ signal died
 @export var HEALTH : =10
 @export var max_health := 10
 @export var move_speed := 200.0
-@export var damage: int = 1
+@export var attack_damage: int = 1
 
 
 func take_damage(amount: int) -> void:

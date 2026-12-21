@@ -15,6 +15,7 @@ signal attack_finished
 var is_attacking := false
 var combo_step := 0
 var attack_queued := false
+var current_damage : int
 
 var _sprite: AnimatedSprite2D
 var _shape: CollisionShape2D
@@ -48,7 +49,8 @@ func _start() -> void:
 	attack_queued = false
 	_timer.stop()
 	var step = combo[combo_step]
-	attack_box.damage = step.damage
+	attack_box.damage = step.damage * player_stats.attack_damage
+	current_damage = attack_box.damage
 	_sprite.visible = true
 	_sprite.play(step.anim)
 	attack_started.emit(combo_step)

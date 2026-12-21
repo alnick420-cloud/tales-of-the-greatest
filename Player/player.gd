@@ -28,7 +28,7 @@ func _process(_delta: float) -> void:
 	
 	if (Input.is_action_just_pressed("attack") and is_on_floor() and combo_attack2.is_attacking == false):
 		combo_attack.try_attack()
-		print("Hit Damage: ", combo_attack.player_damage)
+		print("Current hit damage: ", combo_attack.current_damage)
 		
 	if (Input.is_action_just_pressed("attack2") and is_on_floor() and combo_attack.is_attacking == false):
 		combo_attack2.try_attack()

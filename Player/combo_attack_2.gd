@@ -4,7 +4,7 @@ signal attack_started(step: int)
 signal attack_finished
 
 @export var combo: Array[Dictionary] = [
-	{"anim": "AttackingA1", "damage": 2, "hit_start": 1, "hit_end": 3},
+	{"anim": "AttackingA1", "damage": 2, "hit_start": 2, "hit_end": 3},
 	{"anim": "AttackingA2", "damage": 3, "hit_start": 2, "hit_end": 4},
 ]
 

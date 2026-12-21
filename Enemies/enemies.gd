@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 # values
-@export var player = get_tree().get_first_node_in_group("player")
 @export var speed: float = 67.0
 @export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
