@@ -43,7 +43,7 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 
 
-func _on_hitbox_area_entered(area: Area2D) -> void:
+func _on_hitbox_area_entered(_area: Area2D) -> void:
 	health -= 1
 	print("Enemy Health -1")
 
