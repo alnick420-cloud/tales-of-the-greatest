@@ -122,11 +122,9 @@ collision_mask = 5
 position = Vector2(0, -4)
 target_position = Vector2(33, 0)
 
-[node name="EnemyRay" type="RayCast2D" parent="Flip"]
-position = Vector2(7, 46)
+[node name="EnemyRay" type="RayCast2D" parent="Flip" unique_id=2012622136]
 target_position = Vector2(-47, 1)
-collision_mask = 5
-collide_with_areas = true
+collision_mask = 4
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=619189370]
 collision_layer = 0

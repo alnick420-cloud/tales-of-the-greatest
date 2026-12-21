@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bxb7ngucula63" path="res://Player/player.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://dofkffwfsaivj" path="res://Enemies/enemies.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://d3bs0w5jq8lv8" path="res://Enemies/enemy_2.tscn" id="3_7mycd"]
+[ext_resource type="PackedScene" uid="uid://yyuwpu6so5g" path="res://Enemies/enemy_2.tscn" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://cjmp3hbueagb2" path="res://Levels/map.tscn" id="3_h2yge"]
 [ext_resource type="Texture2D" uid="uid://dtolcb40caoyw" path="res://assets/Map/Tileset Scroller - Summer/Tiles_Summer.png" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://c1ixhbjsy2wfx" path="res://InvisibleTileMap.tscn" id="5_lquwl"]
@@ -689,6 +689,7 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lquwl")
 
 [node name="Main" type="Node2D" unique_id=1075180059]
+position = Vector2(-1, 0)
 
 [node name="Player" parent="." unique_id=805699270 instance=ExtResource("1_0xm2m")]
 collision_layer = 2

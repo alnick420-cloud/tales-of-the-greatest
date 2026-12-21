@@ -4,7 +4,7 @@ extends CharacterBody2D
 @export var speed: float = 67.0
 @export var gravity: float = 980.0
 @export var terminal_velocity: float = 500.0
-@export var health := 3
+@export var health := 10
 var attacking := false
 var direction := Vector2.LEFT
 
@@ -22,9 +22,15 @@ func _physics_process(delta: float) -> void:
 	
 	# Detects enemy position and attack if collided
 	if $Flip/EnemyRay.is_colliding() and $Flip/EnemyRay.get_collider().is_in_group("Player"):
+		velocity.x = 0
 		attacking = true
-		direction *= 0
 		$AnimatedSprite2D.play("Attack")
+	else:
+		attacking = false
+	if not attacking:
+		$AnimatedSprite2D.play("Idle")
+		
+		
 	
 	# 3. Gravity (runs only in the air)
 	if (not is_on_floor()):
