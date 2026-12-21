@@ -142,12 +142,12 @@ collide_with_areas = true
 collision_layer = 0
 collision_mask = 8
 script = ExtResource("3_rtiul")
-stats = NodePath("../EnemyStats2")
+stats = NodePath("../EnemyStats")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1475875511]
 position = Vector2(0, -6)
 shape = SubResource("RectangleShape2D_13qdw")
 
-[node name="EnemyStats2" type="Node" parent="." unique_id=191178656]
+[node name="EnemyStats" type="Node" parent="." unique_id=191178656]
 script = ExtResource("3_csjqm")
 max_health = 120

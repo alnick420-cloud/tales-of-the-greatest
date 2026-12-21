@@ -8,7 +8,7 @@ var attacking := false
 var direction := Vector2.LEFT
 
 func _ready() -> void:
-	$EnemyStats2.died.connect(_on_died)
+	$EnemyStats.died.connect(_on_died)
 
 
 func _physics_process(_delta: float) -> void:
