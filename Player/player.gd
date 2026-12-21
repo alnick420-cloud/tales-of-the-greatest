@@ -10,6 +10,7 @@ class_name Player extends CharacterBody2D
 @onready var ray_cast: RayCast2D = $Flip/RayCast2D
 @onready var ledge_ray: RayCast2D = $Flip/LedgeRay2D
 @export var facing := 1
+@export var can_move = true
 const RAY_LENGTH := 50
 
 func _ready():
@@ -85,3 +86,26 @@ func update_animation() -> void:
 		$AnimatedSprite2D.play("Moving")
 	else :
 		$AnimatedSprite2D.play("Idle") 
+
+func _input(event) -> void:
+	if can_move:
+		if event.is_action_pressed("interact"):
+			var target = ray_cast.get_collider()
+			var ledge_target = ledge_ray.get_collider()
+			if target != null:
+				if target.is_in_group("NPC"):
+					print("no you niga")
+					target.start_dialog()
+				if target.is_in_group("Items"):
+					print("This is an item")
+					target.start_interact()
+			elif ledge_target != null:
+				if ledge_target.is_in_group("NPC"):
+					print("no you niga")
+					#todo: Set can_move to false
+					ledge_target.start_dialog()
+				if ledge_target.is_in_group("Items"):
+					print("This is an item")
+					#todo: check if an item is needed for the quest
+					#todo: remove item
+					ledge_target.start_interact()

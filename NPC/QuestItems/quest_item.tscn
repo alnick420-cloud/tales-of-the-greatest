@@ -6,9 +6,11 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vj4vo"]
 
 [node name="QuestItem" type="Area2D" unique_id=355121571 groups=["Items"]]
+collision_layer = 16
 script = ExtResource("1_k0sp1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=972696397]
+texture_filter = 1
 shape = SubResource("RectangleShape2D_vj4vo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1877316893]

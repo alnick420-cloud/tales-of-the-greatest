@@ -1476,4 +1476,4 @@ position = Vector2(265, 24)
 position = Vector2(-34, 18)
 
 [node name="QuestItem" parent="." unique_id=355121571 instance=ExtResource("10_4c57u")]
-position = Vector2(220, 54)
+position = Vector2(35, 53)

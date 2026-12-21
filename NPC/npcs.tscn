@@ -104,6 +104,8 @@ size = Vector2(20, 49)
 [node name="NPC" type="CharacterBody2D" unique_id=1520402596 groups=["NPC"]]
 texture_filter = 1
 position = Vector2(-2, 0)
+collision_layer = 17
+collision_mask = 17
 script = ExtResource("1_hhp8s")
 npc_id = "npc_1"
 npc_name = "John"
