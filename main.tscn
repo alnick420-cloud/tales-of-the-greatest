@@ -693,6 +693,7 @@ sources/0 = SubResource("TileSetAtlasSource_lquwl")
 [node name="Main" type="Node2D" unique_id=1075180059]
 
 [node name="Player" parent="." unique_id=805699270 instance=ExtResource("1_0xm2m")]
+position = Vector2(7, 7)
 collision_layer = 2
 
 [node name="Enemies" parent="." unique_id=1699281792 instance=ExtResource("2_0xm2m")]
@@ -709,6 +710,8 @@ tile_set = SubResource("TileSet_h2yge")
 visible = false
 tile_map_data = PackedByteArray("AAADAAMAAAABAAAAAAAQAAMAAAABAAAAAAAQAAIAAAABAAAAAAA=")
 
-[node name="NPC" parent="." unique_id=217785240 instance=ExtResource("7_272bh")]
-
 [node name="Shopkeeper" parent="." unique_id=599388898 instance=ExtResource("8_5vw27")]
+position = Vector2(265, 24)
+
+[node name="NPC" parent="." unique_id=1520402596 instance=ExtResource("7_272bh")]
+position = Vector2(-34, 18)
