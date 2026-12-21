@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ce2bs4mndo8dg"]
+
+[ext_resource type="Script" uid="uid://8i6gvs7uw507" path="res://NPC/QuestItems/quest_item.gd" id="1_k0sp1"]
+[ext_resource type="Texture2D" uid="uid://dqpksyc3dn3ja" path="res://Shared/icon1.png" id="1_sqkrk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vj4vo"]
+
+[node name="QuestItem" type="Area2D" unique_id=355121571 groups=["Items"]]
+script = ExtResource("1_k0sp1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=972696397]
+shape = SubResource("RectangleShape2D_vj4vo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1877316893]
+texture_filter = 1
+texture = ExtResource("1_sqkrk")

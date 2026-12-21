@@ -7,8 +7,13 @@ class_name Player extends CharacterBody2D
 @onready var player_stats: PlayerStats = $PlayerStats
 @onready var combo_attack: ComboAttack = $ComboAttack
 @onready var combo_attack2: ComboAttack2 = $ComboAttack2
+@onready var ray_cast: RayCast2D = $Flip/RayCast2D
+@onready var ledge_ray: RayCast2D = $Flip/LedgeRay2D
 @export var facing := 1
+const RAY_LENGTH := 50
 
+func _ready():
+	Global.player = self
 
 func _process(_delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
@@ -19,7 +24,17 @@ func _process(_delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		
+	ray_cast.target_position.x = RAY_LENGTH * facing
+	if facing == 1:
+		ledge_ray.target_position.y = 40
+		ledge_ray.target_position.x = 50
+	else:
+		ledge_ray.target_position.y = 40
+		ledge_ray.target_position.x = -60
+		
+		
 	$AnimatedSprite2D.flip_h = facing < 0
+		
 		
 	if (Input.is_action_just_pressed("jump") && is_on_floor()):
 		velocity.y = JUMP_STRENGTH
@@ -46,7 +61,7 @@ func _process(_delta: float) -> void:
 		velocity.y = min(velocity.y, TERMINAL_VELOCITY)
 		
 	move_and_slide()
-	jumping_animation()
+	update_animation()
 	
 	var camera = get_viewport().get_camera_2d()
 	
@@ -58,7 +73,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	if (body.is_in_group("Hostiles")):
 		player_stats.take_damage(1)
 
-func jumping_animation() -> void:
+func update_animation() -> void:
 	if not is_on_floor():
 		if velocity.y < 0:
 			$AnimatedSprite2D.play("Jumping")

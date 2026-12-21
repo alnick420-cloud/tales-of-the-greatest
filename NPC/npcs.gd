@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 # values
+@export var npc_id: String
+@export var npc_name: String
 @export var hostile:= false
 @export var speed: float = 0.0
 @export var gravity: float = 400.0

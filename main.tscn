@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://ces7obix1s8kd" path="res://assets/Miscellaneous/GandalfHardcore FREE Platformer Assets/Floor Tiles1.png" id="6_kek77"]
 [ext_resource type="PackedScene" uid="uid://bwpwdbbs1isn5" path="res://NPC/npcs.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://btt8jfo18y5ps" path="res://Shopkeeper/shopkeeper.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://ce2bs4mndo8dg" path="res://NPC/QuestItems/quest_item.tscn" id="10_4c57u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("4_1bvp3")
@@ -1473,3 +1474,6 @@ position = Vector2(265, 24)
 
 [node name="NPC" parent="." unique_id=1520402596 instance=ExtResource("7_272bh")]
 position = Vector2(-34, 18)
+
+[node name="QuestItem" parent="." unique_id=355121571 instance=ExtResource("10_4c57u")]
+position = Vector2(220, 54)

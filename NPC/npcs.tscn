@@ -101,9 +101,12 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wd5jx"]
 size = Vector2(20, 49)
 
-[node name="NPC" type="CharacterBody2D" unique_id=1520402596]
+[node name="NPC" type="CharacterBody2D" unique_id=1520402596 groups=["NPC"]]
 texture_filter = 1
+position = Vector2(-2, 0)
 script = ExtResource("1_hhp8s")
+npc_id = "npc_1"
+npc_name = "John"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525345883]
 position = Vector2(0, 0.5)
