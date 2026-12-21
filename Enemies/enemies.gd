@@ -2,13 +2,13 @@ extends CharacterBody2D
 
 # values
 @export var speed: float = 67.0
-@export var gravity: float = 980.0
+@export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
 @export var health := 10
 var attacking := false
 var direction := Vector2.RIGHT
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 
 		# set the enemy velo based on direction
 	velocity.x = direction.x * speed 
@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func _on_hitbox_area_entered(_area: Area2D) -> void:
-	health -= 10
+	health -= 1
 	print("Enemy Health -1")
 
 	if (health <= 0) :

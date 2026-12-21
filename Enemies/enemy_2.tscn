@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://yyuwpu6so5g"]
+[gd_scene format=3 uid="uid://d3bs0w5jq8lv8"]
 
 [ext_resource type="Script" uid="uid://b0jgsofk5hdc5" path="res://Enemies/enemy_2.gd" id="1_qvsw4"]
 [ext_resource type="Texture2D" uid="uid://cq8udlqs7dl0v" path="res://Enemies/Bat & Snake/bat_and_snake/snake_spritesheet(64x64).png" id="3_1jrr1"]
