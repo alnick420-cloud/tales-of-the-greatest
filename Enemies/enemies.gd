@@ -4,9 +4,12 @@ extends CharacterBody2D
 @export var speed: float = 67.0
 @export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
-@export var health := 100
+@onready var enemy_stats: EnemyStats =$EnemyStats
 var attacking := false
 var direction := Vector2.RIGHT
+
+func _ready() -> void:
+	enemy_stats.died.connect(_on_died)
 
 func _physics_process(_delta: float) -> void:
 
@@ -40,14 +43,6 @@ func _physics_process(_delta: float) -> void:
 	
 	# 4. Apply physics ALWAYS (un-indented outside the if-statement!)
 	move_and_slide()
-
-func _on_hitbox_area_entered(_area: Area2D) -> void:
 	
-	health -= 10
-	print("Enemy Health -10")
-
-	if (health <= 0) :
-		
-		print("Enemy Beaten!")
-		
-		queue_free()
+func _on_died() -> void:
+	queue_free()

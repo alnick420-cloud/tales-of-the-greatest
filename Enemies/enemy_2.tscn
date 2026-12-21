@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b0jgsofk5hdc5" path="res://Enemies/enemy_2.gd" id="1_qvsw4"]
 [ext_resource type="Texture2D" uid="uid://cq8udlqs7dl0v" path="res://Enemies/Bat & Snake/bat_and_snake/snake_spritesheet(64x64).png" id="3_1jrr1"]
-[ext_resource type="Script" uid="uid://dcpsrm7uyyi14" path="res://Enemies/enemy2_stats.gd" id="3_csjqm"]
+[ext_resource type="Script" uid="uid://3yt88ptmiw24" path="res://Enemies/enemy_stats.gd" id="3_csjqm"]
+[ext_resource type="Script" uid="uid://c8l6nk0lhuxox" path="res://Enemies/enemy_hitbox.gd" id="3_rtiul"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(48, 16)
@@ -137,9 +138,11 @@ collision_mask = 5
 target_position = Vector2(-46, 0)
 collide_with_areas = true
 
-[node name="Hitbox" type="Area2D" parent="." unique_id=1812579127]
+[node name="Hitbox" type="Area2D" parent="." unique_id=1812579127 node_paths=PackedStringArray("stats")]
 collision_layer = 0
 collision_mask = 8
+script = ExtResource("3_rtiul")
+stats = NodePath("../EnemyStats2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1475875511]
 position = Vector2(0, -6)
@@ -147,5 +150,4 @@ shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="EnemyStats2" type="Node" parent="." unique_id=191178656]
 script = ExtResource("3_csjqm")
-
-[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+max_health = 120
