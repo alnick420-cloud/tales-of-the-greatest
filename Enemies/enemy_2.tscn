@@ -4,33 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://cq8udlqs7dl0v" path="res://Enemies/Bat & Snake/bat_and_snake/snake_spritesheet(64x64).png" id="3_1jrr1"]
 [ext_resource type="Script" uid="uid://3yt88ptmiw24" path="res://Enemies/enemy_stats.gd" id="3_csjqm"]
 [ext_resource type="Script" uid="uid://c8l6nk0lhuxox" path="res://Enemies/enemy_hitbox.gd" id="3_rtiul"]
+[ext_resource type="Script" uid="uid://da3wdwowamajr" path="res://Player/AttackBox.gd" id="5_rtiul"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(48, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tjhdv"]
-atlas = ExtResource("3_1jrr1")
-region = Rect2(0, 320, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qnm5v"]
-atlas = ExtResource("3_1jrr1")
-region = Rect2(64, 320, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4a6qe"]
-atlas = ExtResource("3_1jrr1")
-region = Rect2(128, 320, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cfo87"]
-atlas = ExtResource("3_1jrr1")
-region = Rect2(192, 320, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cs366"]
-atlas = ExtResource("3_1jrr1")
-region = Rect2(256, 320, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jkhmt"]
-atlas = ExtResource("3_1jrr1")
-region = Rect2(320, 320, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qvsw4"]
 atlas = ExtResource("3_1jrr1")
@@ -60,29 +37,6 @@ region = Rect2(320, 256, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tjhdv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qnm5v")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_4a6qe")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cfo87")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cs366")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jkhmt")
-}],
-"loop": 1,
-"name": &"Attack",
-"speed": 5.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_qvsw4")
 }, {
 "duration": 1.0,
@@ -108,7 +62,47 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
 size = Vector2(48, 48)
 
-[node name="GroundEnemy2" type="CharacterBody2D" unique_id=831517878 groups=["Hostiles"]]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_by8t8"]
+radius = 7.0
+height = 76.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pumcf"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1fbo7"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31sjm"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8ws6"]
+atlas = ExtResource("3_1jrr1")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_voj5l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pumcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1fbo7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31sjm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a8ws6")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}]
+
+[node name="Snake" type="CharacterBody2D" unique_id=831517878 groups=["Hostiles"]]
 texture_filter = 1
 collision_layer = 2
 collision_mask = 5
@@ -127,11 +121,11 @@ autoplay = "Idle"
 position = Vector2(0, 12)
 
 [node name="LedgeRay" type="RayCast2D" parent="Flip" unique_id=1028371213]
-target_position = Vector2(35, 0)
+target_position = Vector2(-35, 5)
 collision_mask = 5
 
 [node name="WallRay" type="RayCast2D" parent="Flip" unique_id=1979049005]
-target_position = Vector2(-38, 0)
+target_position = Vector2(-35, 5)
 collision_mask = 5
 
 [node name="EnemyRay" type="RayCast2D" parent="Flip" unique_id=1836326749]
@@ -151,3 +145,20 @@ shape = SubResource("RectangleShape2D_13qdw")
 [node name="EnemyStats" type="Node" parent="." unique_id=191178656]
 script = ExtResource("3_csjqm")
 max_health = 120
+
+[node name="AttackBox" type="Area2D" parent="." unique_id=1452591419]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("5_rtiul")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackBox" unique_id=1309470738]
+position = Vector2(-6, 10)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_by8t8")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackBox" unique_id=298656920]
+position = Vector2(-8, -5)
+scale = Vector2(1.146875, 1.265625)
+sprite_frames = SubResource("SpriteFrames_voj5l")
+animation = &"Attack"

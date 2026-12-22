@@ -13,13 +13,16 @@ func _ready() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
+	print("Enemy hitbox touched by: ", area.name, " (", area.get_parent().name, ")")
 	# Ignore your own attack box
 	if not area is AttackBox or area.get_parent() == get_parent():
 		return
 
 	if stats:
 		stats.take_damage(area.damage)
+		print("HIT on ", get_path(), " | anim player: ", animation_player)
 		if animation_player:
+			animation_player.stop()
 			animation_player.play("flashing")
 
 	if player_stats:

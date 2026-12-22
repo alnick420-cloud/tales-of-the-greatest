@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwebhdpobcc4l" path="res://Player/player.gd" id="1_l8h54"]
 [ext_resource type="Texture2D" uid="uid://fphvriw4b2r" path="res://Player/Main/_Dash.png" id="2_5htga"]
+[ext_resource type="Script" uid="uid://c8l6nk0lhuxox" path="res://Enemies/enemy_hitbox.gd" id="2_pisgm"]
 [ext_resource type="Texture2D" uid="uid://blgu8mtrh71d7" path="res://Player/Main/DashSmoke.png" id="4_5htga"]
 [ext_resource type="Texture2D" uid="uid://bf33y882xhnod" path="res://Player/Main/_JumpFallInbetween.png" id="4_gu6f8"]
 [ext_resource type="Texture2D" uid="uid://cl3so8rhklef8" path="res://Player/Main/_Hit.png" id="4_p5o4e"]
@@ -576,6 +577,7 @@ shape = SubResource("RectangleShape2D_gwnis")
 [node name="Hitbox" type="Area2D" parent="." unique_id=911579534 groups=["Player"]]
 collision_layer = 5
 collision_mask = 5
+script = ExtResource("2_pisgm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=255350044]
 position = Vector2(-6.5, 15.5)
