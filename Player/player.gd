@@ -9,6 +9,11 @@ class_name Player extends CharacterBody2D
 @onready var combo_attack2: ComboAttack2 = $ComboAttack2
 @onready var ray_cast: RayCast2D = $Flip/RayCast2D
 @onready var ledge_ray: RayCast2D = $Flip/LedgeRay2D
+@onready var icon: TextureRect = $HUD/Coins/Icon
+@onready var amount: Label = $HUD/Coins/Amount
+@onready var quest_tracker: ColorRect = $HUD/QuestTracker
+@onready var title: Label = $HUD/QuestTracker/Details/Title
+@onready var objectives: VBoxContainer = $HUD/QuestTracker/Details/Objectives
 @export var facing := 1
 @export var can_move = true
 @export var damage_interval: float = 1.0
@@ -17,6 +22,7 @@ const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
+	quest_tracker.visible = false
 
 func _process(_delta: float) -> void:
 	
