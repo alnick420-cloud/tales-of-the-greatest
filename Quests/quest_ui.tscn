@@ -1,13 +1,28 @@
 [gd_scene format=3 uid="uid://cao8y3jy4gsih"]
 
+[ext_resource type="Script" uid="uid://bkm7kduyidjq4" path="res://Quests/QuestUI.gd" id="1_5mrhn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xctub"]
+bg_color = Color(0.05490196, 0.16078432, 0.28235295, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj4vo"]
+bg_color = Color(0.07058824, 0.21568628, 0.3764706, 1)
+border_width_right = 8
+border_color = Color(0.03529412, 0.105882354, 0.1882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wd5jx"]
+bg_color = Color(0.05490196, 0.16078432, 0.28235295, 1)
+
 [node name="QuestUI" type="Control" unique_id=397351304]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_5mrhn")
 metadata/_edit_use_anchors_ = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1001512732]
+layer = 2
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=87600862]
 anchors_preset = 15
@@ -15,3 +30,99 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xctub")
+
+[node name="Backgrounds" type="HBoxContainer" parent="CanvasLayer/Panel" unique_id=1856884672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG_1" type="Panel" parent="CanvasLayer/Panel/Backgrounds" unique_id=881846912]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_vj4vo")
+
+[node name="BG_2" type="Panel" parent="CanvasLayer/Panel/Backgrounds" unique_id=1105244546]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_wd5jx")
+
+[node name="Contents" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=318199980]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="Headings" type="HBoxContainer" parent="CanvasLayer/Panel/Contents" unique_id=814890008]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="List" type="Label" parent="CanvasLayer/Panel/Contents/Headings" unique_id=148300414]
+layout_mode = 2
+size_flags_horizontal = 7
+theme_override_font_sizes/font_size = 25
+text = "AVAILABLE QUESTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Details" type="Label" parent="CanvasLayer/Panel/Contents/Headings" unique_id=1210722580]
+layout_mode = 2
+size_flags_horizontal = 7
+theme_override_font_sizes/font_size = 25
+text = "QUEST DETAILS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Details" type="HBoxContainer" parent="CanvasLayer/Panel/Contents" unique_id=154387284]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="QuestList" type="VBoxContainer" parent="CanvasLayer/Panel/Contents/Details" unique_id=643336322]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="QuestDetails" type="VBoxContainer" parent="CanvasLayer/Panel/Contents/Details" unique_id=1843562226]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="QuestTitle" type="Label" parent="CanvasLayer/Panel/Contents/Details/QuestDetails" unique_id=830963998]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "QuestTitle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="QuestDescription" type="Label" parent="CanvasLayer/Panel/Contents/Details/QuestDetails" unique_id=2135357020]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Description"
+
+[node name="QuestObjectives" type="VBoxContainer" parent="CanvasLayer/Panel/Contents/Details/QuestDetails" unique_id=2034241896]
+layout_mode = 2
+
+[node name="QuestRewards" type="VBoxContainer" parent="CanvasLayer/Panel/Contents/Details/QuestDetails" unique_id=1590648470]
+layout_mode = 2
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/Panel" unique_id=1494537391]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -26.0
+offset_top = 2.0
+offset_right = -1.0
+offset_bottom = 27.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "X"
+icon_alignment = 1
+expand_icon = true
