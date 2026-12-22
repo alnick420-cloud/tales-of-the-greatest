@@ -5,6 +5,7 @@ signal died
 
 @export var max_health := 100
 @export var health: int
+@export var damage: int = 10
 
 func _ready() -> void:
 	health = max_health

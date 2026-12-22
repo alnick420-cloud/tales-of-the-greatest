@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c6y5k4x8i8x4g"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj4vo"]
+bg_color = Color(0.14509805, 0.43137255, 0.7490196, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6862745, 0.80784315, 0.95686275, 1)
+
+[node name="DialogUI" type="Control" unique_id=494616212]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=795028622]
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=667120969]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -73.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vj4vo")
+
+[node name="DialogBox" type="VBoxContainer" parent="CanvasLayer/Panel" unique_id=1064097079]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.5
+offset_top = 7.0
+offset_right = -9.5
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="DialogSpeaker" type="Label" parent="CanvasLayer/Panel/DialogBox" unique_id=307637003]
+layout_mode = 2
+
+[node name="DialogText" type="Label" parent="CanvasLayer/Panel/DialogBox" unique_id=1665472754]
+layout_mode = 2
+
+[node name="DialogOptions" type="HBoxContainer" parent="CanvasLayer/Panel/DialogBox" unique_id=213391264]
+layout_mode = 2

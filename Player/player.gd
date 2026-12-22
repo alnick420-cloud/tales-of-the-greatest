@@ -17,6 +17,7 @@ const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
+	player_stats.died.connect(_on_died)
 
 func _process(_delta: float) -> void:
 	
@@ -121,3 +122,6 @@ func _input(event) -> void:
 					#todo: check if an item is needed for the quest
 					#todo: remove item
 					ledge_target.start_interact()
+
+func _on_died() -> void:
+	get_tree().reload_current_scene()
