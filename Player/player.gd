@@ -11,12 +11,24 @@ class_name Player extends CharacterBody2D
 @onready var ledge_ray: RayCast2D = $Flip/LedgeRay2D
 @export var facing := 1
 @export var can_move = true
+@export var damage_interval: float = 1.0
+var hurt_cooldown := 0.0
 const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
 
 func _process(_delta: float) -> void:
+	
+	hurt_cooldown -= _delta
+	if hurt_cooldown <= 0.0:
+		for area in $Hitbox.get_overlapping_areas():
+			if area is AttackBox and area.get_parent() != self:
+				player_stats.take_damage(area.damage)
+				print(area.get_parent().name, " dealt ", area.damage, " damage")
+				hurt_cooldown = damage_interval
+				break
+	
 	var direction := Input.get_axis("move_left", "move_right")
 		
 	if direction != 0:
@@ -71,7 +83,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
-	if (body.is_in_group("Hostiles")):
+	if body.is_in_group("Hostiles"):
 		player_stats.take_damage(1)
 
 func update_animation() -> void:

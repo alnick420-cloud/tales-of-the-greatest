@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://b06em5u2dya7k"]
 
-[ext_resource type="PackedScene" uid="uid://dhuqxfto6s0o0" path="res://Enemies/Map Scene.tscn" id="1_qomui"]
+[ext_resource type="PackedScene" uid="uid://cgkbvefm8vnia" path="res://Enemies/Map Scene.tscn" id="1_qomui"]
 [ext_resource type="PackedScene" uid="uid://c1ixhbjsy2wfx" path="res://assets/Map/InvisibleTileMap.tscn" id="2_8sx5f"]
 [ext_resource type="PackedScene" uid="uid://dofkffwfsaivj" path="res://Enemies/enemies.tscn" id="2_hpfpe"]
 [ext_resource type="PackedScene" uid="uid://d3bs0w5jq8lv8" path="res://Enemies/enemy_2.tscn" id="3_hpfpe"]

@@ -26,7 +26,6 @@ func _physics_process(_delta: float) -> void:
 	
 	# Detects enemy position and attack if collided
 	if $Flip/EnemyRay.is_colliding() and $Flip/EnemyRay.get_collider().is_in_group("Player"):
-		velocity.x = 0
 		attacking = true
 		$AnimatedSprite2D.play("Attack")
 	else:
