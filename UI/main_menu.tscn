@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d33458d17e34l"]
 
-[ext_resource type="Texture2D" uid="uid://cnn0f0uwsc5yw" path="res://UI/Parallax_Backgrounds_Plains/0.png" id="1_p8ccj"]
+[ext_resource type="Texture2D" uid="uid://c3hayh001whox" path="res://assets/Map/Parallax_Backgrounds_Plains/0.png" id="1_p8ccj"]
 
 [node name="MainMenu" type="Control" unique_id=1018461732]
 layout_mode = 3
@@ -11,10 +11,13 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Background" type="TextureRect" parent="." unique_id=1992996671]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-expand_mode = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_p8ccj")
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=728233867]
 layout_mode = 1
@@ -26,25 +29,31 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1510561355]
 layout_mode = 2
+theme_override_constants/separation = 10
 alignment = 1
 
 [node name="Title" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1362762945]
+texture_filter = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/line_spacing = 4
 theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
 text = "Tales of the Greatest"
 horizontal_alignment = 1
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=746284426]
+[node name="SubTitle" type="Label" parent="CenterContainer/VBoxContainer" unique_id=746284426]
+texture_filter = 1
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_colors/font_color = Color(1, 1, 1, 0.52156866)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 12
 text = "Carved in the world's history"
 
 [node name="NewGame" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1993107161]
+texture_filter = 1
 custom_minimum_size = Vector2(120, 0)
 custom_maximum_size = Vector2(100, 40)
 layout_mode = 2
@@ -56,6 +65,7 @@ theme_override_font_sizes/font_size = 13
 text = "New Game"
 
 [node name="Continue" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1201409528]
+texture_filter = 1
 custom_minimum_size = Vector2(120, 0)
 custom_maximum_size = Vector2(100, 40)
 layout_mode = 2
@@ -67,6 +77,7 @@ text = "Continue"
 icon_alignment = 1
 
 [node name="Settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1113644195]
+texture_filter = 1
 custom_minimum_size = Vector2(120, 0)
 custom_maximum_size = Vector2(100, 140)
 layout_mode = 2
@@ -78,6 +89,7 @@ text = "Settings"
 icon_alignment = 1
 
 [node name="Exit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=2059624888]
+texture_filter = 1
 custom_minimum_size = Vector2(120, 0)
 custom_maximum_size = Vector2(100, 140)
 layout_mode = 2
@@ -86,8 +98,3 @@ size_flags_vertical = 4
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 13
 text = "Exit"
-
-[node name="0" type="Sprite2D" parent="." unique_id=1739967713]
-show_behind_parent = true
-position = Vector2(161, 86)
-texture = ExtResource("1_p8ccj")

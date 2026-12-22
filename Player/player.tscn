@@ -18,6 +18,8 @@
 [ext_resource type="Script" uid="uid://b8grhx1d0x3dp" path="res://Player/player_stats.gd" id="13_p5o4e"]
 [ext_resource type="Script" uid="uid://cmyxwo838ma6w" path="res://Player/combo_attack_2.gd" id="14_dkpta"]
 [ext_resource type="Texture2D" uid="uid://dtir5kmhydso1" path="res://assets/Miscellaneous/Assets/Icons/icon20.png" id="18_b1ygp"]
+[ext_resource type="Texture2D" uid="uid://bj1ykd2ev5s7x" path="res://UI/Book 64x64.png" id="19_n471f"]
+[ext_resource type="Texture2D" uid="uid://bbhupsiqcakik" path="res://UI/Book_open_64x64.png" id="20_7emwf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
 size = Vector2(23, 50)
@@ -562,6 +564,12 @@ _data = {
 &"Moving": SubResource("Animation_efx54")
 }
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_3bga3"]
+atlas = ExtResource("19_n471f")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lhliw"]
+atlas = ExtResource("20_7emwf")
+
 [node name="Player" type="CharacterBody2D" unique_id=805699270 groups=["Player"]]
 texture_filter = 1
 position = Vector2(7, -15)
@@ -723,3 +731,27 @@ vertical_alignment = 1
 [node name="Objectives" type="VBoxContainer" parent="HUD/QuestTracker/Details" unique_id=1841503144]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="TextureButton" type="TextureButton" parent="HUD" unique_id=1807262939]
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 13.0
+offset_top = -47.0
+offset_right = 76.0
+offset_bottom = 16.0
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+focus_mode = 0
+texture_normal = SubResource("AtlasTexture_3bga3")
+texture_hover = SubResource("AtlasTexture_lhliw")
+
+[node name="Books" type="ColorRect" parent="HUD" unique_id=928802521]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_right = 140.0
+grow_vertical = 2
+color = Color(1, 1, 1, 0)

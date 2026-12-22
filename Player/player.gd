@@ -14,6 +14,7 @@ class_name Player extends CharacterBody2D
 @onready var quest_tracker: ColorRect = $HUD/QuestTracker
 @onready var title: Label = $HUD/QuestTracker/Details/Title
 @onready var objectives: VBoxContainer = $HUD/QuestTracker/Details/Objectives
+@onready var texture_button: TextureButton = $HUD/TextureButton
 @export var facing := 1
 @export var can_move = true
 @export var damage_interval: float = 1.0
@@ -22,7 +23,7 @@ const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
-	quest_tracker.visible = false
+	texture_button.disabled = true
 
 func _process(_delta: float) -> void:
 	
