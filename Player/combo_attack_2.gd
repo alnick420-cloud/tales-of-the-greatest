@@ -9,7 +9,7 @@ signal attack_finished
 	{"anim": "AttackingA2", "damage": 3, "hit_start": 2, "hit_end": 4},
 ]
 
-@export var attack_box: AttackBox2
+@export var attack_box: AttackBox
 @export var combo_window:= 0.3
 
 var is_attacking := false

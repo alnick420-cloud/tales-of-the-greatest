@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" uid="uid://qa8slxifltor" path="res://Player/Main/_AttackNoMovement.png" id="9_apopc"]
 [ext_resource type="Texture2D" uid="uid://dgohav5ae5lgt" path="res://Player/Main/_Roll.png" id="9_pisgm"]
 [ext_resource type="Texture2D" uid="uid://ceskby5y6hi80" path="res://Player/Main/_AttackComboNoMovement.png" id="10_5htga"]
-[ext_resource type="Script" uid="uid://du8qowq32xvsv" path="res://Player/attack_box_2.gd" id="12_gu6f8"]
 [ext_resource type="Texture2D" uid="uid://doso2exlacyug" path="res://Player/Main/_Attack2NoMovement.png" id="12_lfmf2"]
 [ext_resource type="Script" uid="uid://b8grhx1d0x3dp" path="res://Player/player_stats.gd" id="13_p5o4e"]
 [ext_resource type="Script" uid="uid://cmyxwo838ma6w" path="res://Player/combo_attack_2.gd" id="14_dkpta"]
@@ -384,7 +383,7 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gwnis"]
 radius = 16.0
-height = 52.0
+height = 55.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_sm0op"]
 atlas = ExtResource("9_apopc")
@@ -595,7 +594,7 @@ collision_mask = 0
 script = ExtResource("7_apopc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackBox" unique_id=689778271]
-position = Vector2(23, 24)
+position = Vector2(30, 24)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_gwnis")
 disabled = true
@@ -609,10 +608,10 @@ animation = &"Attacking2"
 [node name="AttackBox2" type="Area2D" parent="." unique_id=1061800147]
 collision_layer = 8
 collision_mask = 8
-script = ExtResource("12_gu6f8")
+script = ExtResource("7_apopc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackBox2" unique_id=2013379797]
-position = Vector2(23, 24)
+position = Vector2(30, 24)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_gwnis")
 disabled = true

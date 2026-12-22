@@ -1,6 +1,7 @@
-class_name EnemyHitbox extends Area2D
+class_name Hitbox extends Area2D
 
 @export var stats: EnemyStats
+@export var player_stats: PlayerStats
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -8,5 +9,8 @@ func _ready() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area is AttackBox || AttackBox2 and stats:
+	if area is AttackBox and stats:
 		stats.take_damage(area.damage)
+
+	if area is AttackBox and player_stats:
+		player_stats.take_damage(area.damage)
