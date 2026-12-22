@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://c6y5k4x8i8x4g"]
 
+[ext_resource type="Script" uid="uid://cr7tfaiqb3e36" path="res://Dialog/DialogUI.gd" id="1_i5ysq"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vj4vo"]
 bg_color = Color(0.14509805, 0.43137255, 0.7490196, 1)
 border_width_left = 2
@@ -9,20 +11,25 @@ border_width_bottom = 2
 border_color = Color(0.6862745, 0.80784315, 0.95686275, 1)
 
 [node name="DialogUI" type="Control" unique_id=494616212]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_i5ysq")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=795028622]
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=667120969]
+texture_filter = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 1.0
-offset_top = -73.0
+offset_top = -172.0
+offset_right = -1.0
+offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_vj4vo")
@@ -32,19 +39,46 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 9.5
-offset_top = 7.0
-offset_right = -9.5
-offset_bottom = -6.0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 15
+theme_override_constants/separation = 5
 
 [node name="DialogSpeaker" type="Label" parent="CanvasLayer/Panel/DialogBox" unique_id=307637003]
+texture_filter = 1
 layout_mode = 2
+theme_override_colors/font_color = Color(0.6862745, 0.80784315, 0.95686275, 1)
+theme_override_font_sizes/font_size = 15
+text = "NPC Name"
 
 [node name="DialogText" type="Label" parent="CanvasLayer/Panel/DialogBox" unique_id=1665472754]
+texture_filter = 1
 layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/line_spacing = 3
+theme_override_font_sizes/font_size = 15
+text = "dialog text"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DialogOptions" type="HBoxContainer" parent="CanvasLayer/Panel/DialogBox" unique_id=213391264]
 layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/Panel" unique_id=1905527437]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = 24.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 10
+text = "X"
+icon_alignment = 1

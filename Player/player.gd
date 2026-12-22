@@ -17,7 +17,6 @@ const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
-	player_stats.died.connect(_on_died)
 
 func _process(_delta: float) -> void:
 	
