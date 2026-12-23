@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bwpwdbbs1isn5" path="res://NPC/npcs.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://btt8jfo18y5ps" path="res://Shopkeeper/shopkeeper.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://ce2bs4mndo8dg" path="res://NPC/QuestItems/quest_item.tscn" id="10_4c57u"]
+[ext_resource type="PackedScene" uid="uid://0bo7wqs7hlhn" path="res://boss_enemy.tscn" id="11_efxa6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("4_1bvp3")
@@ -1460,7 +1461,6 @@ tile_map_data = PackedByteArray("AAD9/wQAAQABAAAAAAD+/wQAAQABAAAAAAD//wQAAQABAAA
 tile_set = SubResource("TileSet_h2yge")
 
 [node name="InvisibleTileMap" parent="." unique_id=410730391 instance=ExtResource("5_lquwl")]
-visible = false
 tile_map_data = PackedByteArray("AAAQAAMAAAABAAAAAAAQAAIAAAABAAAAAAANAAMAAAABAAAAAAAEAAMAAAABAAAAAAATAAMAAAAAAAAAAAD9/wMAAAABAAAAAAA=")
 
 [node name="Skeleton" parent="." unique_id=1699281792 instance=ExtResource("2_0xm2m")]
@@ -1477,3 +1477,6 @@ position = Vector2(-34, 18)
 
 [node name="QuestItem" parent="." unique_id=355121571 instance=ExtResource("10_4c57u")]
 position = Vector2(35, 53)
+
+[node name="BossEnemy" parent="." unique_id=453349270 instance=ExtResource("11_efxa6")]
+position = Vector2(472, 4)
