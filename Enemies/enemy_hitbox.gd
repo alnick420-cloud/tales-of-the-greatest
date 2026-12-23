@@ -12,9 +12,9 @@ func _ready() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	print("Enemy hitbox touched by: ", area.name, " (", area.get_parent().name, ")")
+	print("Enemy hitbox touched by: ", area.name, " (", area.owner.name, ")")
 	# Ignore your own attack box
-	if not area is AttackBox or area.get_parent() == get_parent():
+	if not area is AttackBox or area.owner == owner:
 		return
 
 	if stats:
