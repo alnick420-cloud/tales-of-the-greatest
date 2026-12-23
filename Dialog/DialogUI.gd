@@ -13,9 +13,8 @@ func show_dialog(speaker, text, options):
 	panel.visible = true
 	
 	#Populate data
-	dialog_speaker = speaker
-	dialog_text = text
-	dialog_options = options
+	dialog_speaker.text = speaker
+	dialog_text.text = text
 	
 	#Remove existing options
 	for option in dialog_options.get_children():
@@ -39,7 +38,7 @@ func _on_close_button_pressed() -> void:
 	
 #Handle response selection
 func _on_option_selected(option):
-	pass
+	get_parent().handle_dialog_option(option)
 	
 	
 	

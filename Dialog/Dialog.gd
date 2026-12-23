@@ -15,6 +15,6 @@ func load_from_json(file_path) -> void:
 #Return individual NPC dialogs
 func get_npc_dialog(npc_id):
 	if npc_id in dialogs:
-		return dialogs[npc_id]["trees"]
+		return dialogs[npc_id]["tree"]
 	else:
 		return []

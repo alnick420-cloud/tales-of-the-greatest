@@ -110,26 +110,15 @@ func _input(event) -> void:
 	if can_move:
 		if event.is_action_pressed("interact"):
 			var target = ray_cast.get_collider()
-			var ledge_target = ledge_ray.get_collider()
 			if target != null:
 				if target.is_in_group("NPC"):
-					print("no you niga")
+					print("Hi there")
 					can_move = false
 					target.start_dialog()
 				if target.is_in_group("Items"):
 					print("This is an item")
 					target.start_interact()
-			elif ledge_target != null:
-				if ledge_target.is_in_group("NPC"):
-					print("no you niga")
-					can_move = false
-					#todo: Set can_move to false
-					ledge_target.start_dialog()
-				if ledge_target.is_in_group("Items"):
-					print("This is an item")
-					#todo: check if an item is needed for the quest
-					#todo: remove item
-					ledge_target.start_interact()
+
 
 func _on_died() -> void:
 	get_tree().reload_current_scene()

@@ -1475,6 +1475,11 @@ position = Vector2(265, 24)
 [node name="NPC" parent="." unique_id=1520402596 instance=ExtResource("7_272bh")]
 position = Vector2(-34, 18)
 
+[node name="NPC2" parent="." unique_id=1110201906 instance=ExtResource("7_272bh")]
+position = Vector2(349, 37)
+npc_id = "npc_2"
+npc_name = "johny"
+
 [node name="QuestItem" parent="." unique_id=355121571 instance=ExtResource("10_4c57u")]
 position = Vector2(35, 53)
 

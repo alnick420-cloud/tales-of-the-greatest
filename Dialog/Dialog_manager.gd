@@ -18,7 +18,7 @@ func hide_dialog():
 	dialog_ui.hide_dialog()
 
 #Dialog state management
-func handle_dialog_choice(option):
+func handle_dialog_option(option):
 	#Get current dialog branch
 	var current_dialog = npc.get_current_dialog()
 	if current_dialog == null:

@@ -76,11 +76,11 @@ func _physics_process(delta: float) -> void:
 func _on_died() -> void:
 	queue_free()
 
-func start_dialog() -> void:
+func start_dialog():
 	var npc_dialogs = dialog_resource.get_npc_dialog(npc_id)
 	if npc_dialogs.is_empty():
 		return
-	#todo: show dialog box
+	dialog_manager.show_dialog(self)
  
 # Get current branch dialog
 func get_current_dialog():
@@ -92,7 +92,7 @@ func get_current_dialog():
 	return null
 
 # Update dialog branch so can move to next avail branch in dialog tree
-func set_dialog_tree(branch_index):
+func set_dialog_branch(branch_index):
 	current_branch_index = branch_index
 	current_state = "start"
 
