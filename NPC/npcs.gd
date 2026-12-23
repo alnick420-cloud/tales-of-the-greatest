@@ -16,12 +16,14 @@ var direction := Vector2.RIGHT
 
 # Dialog vars
 @export var dialog_resource: Dialog
+@onready var dialog_manager: Node2D = $DialogManager
 var current_state = "start"
 var current_branch_index = 0
 
 func _ready():
 	#Load dialog data from JSON file
 	dialog_resource.load_from_json("res://Resources/Dialog/dialog_data.json")
+	dialog_manager.npc = self
 	enemy_stats.died.connect(_on_died)
 	_sprite.visible = false
 	$Flip/EnemyRay.add_exception(attack_box)

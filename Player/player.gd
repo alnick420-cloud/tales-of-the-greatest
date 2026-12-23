@@ -35,14 +35,14 @@ func _process(_delta: float) -> void:
 				print(area.get_parent().name, " dealt ", area.damage, " damage")
 				hurt_cooldown = damage_interval
 				break
-	
-	var direction := Input.get_axis("move_left", "move_right")
+	if can_move:
+		var direction := Input.get_axis("move_left", "move_right")
 		
-	if direction != 0:
-		velocity.x = direction * SPEED
-		facing = int(direction)
-	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		if direction != 0:
+			velocity.x = direction * SPEED
+			facing = int(direction)
+		else:
+			velocity.x = move_toward(velocity.x, 0, SPEED)
 		
 	ray_cast.target_position.x = RAY_LENGTH * facing
 	if facing == 1:
@@ -55,16 +55,16 @@ func _process(_delta: float) -> void:
 		
 	$AnimatedSprite2D.flip_h = facing < 0
 		
-		
-	if (Input.is_action_just_pressed("jump") && is_on_floor()):
-		velocity.y = JUMP_STRENGTH
-		$JumpSFX.play()
+	if can_move:	
+		if (Input.is_action_just_pressed("jump") && is_on_floor()):
+			velocity.y = JUMP_STRENGTH
+			$JumpSFX.play()
 	
-	if (Input.is_action_just_pressed("attack") and is_on_floor() and combo_attack2.is_attacking == false):
-		combo_attack.try_attack()
+		if (Input.is_action_just_pressed("attack") and is_on_floor() and combo_attack2.is_attacking == false):
+			combo_attack.try_attack()
 		
-	if (Input.is_action_just_pressed("attack2") and is_on_floor() and combo_attack.is_attacking == false):
-		combo_attack2.try_attack()
+		if (Input.is_action_just_pressed("attack2") and is_on_floor() and combo_attack.is_attacking == false):
+			combo_attack2.try_attack()
 		
 	if combo_attack.is_attacking || combo_attack2.is_attacking:
 		$AnimatedSprite2D.visible = false
@@ -114,6 +114,7 @@ func _input(event) -> void:
 			if target != null:
 				if target.is_in_group("NPC"):
 					print("no you niga")
+					can_move = false
 					target.start_dialog()
 				if target.is_in_group("Items"):
 					print("This is an item")
@@ -121,6 +122,7 @@ func _input(event) -> void:
 			elif ledge_target != null:
 				if ledge_target.is_in_group("NPC"):
 					print("no you niga")
+					can_move = false
 					#todo: Set can_move to false
 					ledge_target.start_dialog()
 				if ledge_target.is_in_group("Items"):
