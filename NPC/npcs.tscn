@@ -1,7 +1,16 @@
 [gd_scene format=3 uid="uid://bwpwdbbs1isn5"]
 
 [ext_resource type="Script" uid="uid://0sgtx24sv5vi" path="res://NPC/npcs.gd" id="1_hhp8s"]
+[ext_resource type="Script" uid="uid://707pvqd28qmd" path="res://Dialog/Dialog.gd" id="2_0f37c"]
 [ext_resource type="Texture2D" uid="uid://bj703j28cgl7v" path="res://NPC/Sprites/SHADOW Series - The Free Assets/SHADOW Series - The Blind Huntress/Sprite Sheet/1. Idle 48 x 48.png" id="2_47w4p"]
+[ext_resource type="Script" uid="uid://3yt88ptmiw24" path="res://Enemies/enemy_stats.gd" id="4_7w3mq"]
+[ext_resource type="Script" uid="uid://da3wdwowamajr" path="res://Player/AttackBox.gd" id="5_kb6sb"]
+[ext_resource type="Texture2D" uid="uid://vvhu10d8skt2" path="res://Enemies/Skeletons/Animations/Attack/Png_Files/Skeleton_Attack-Sheet.png" id="6_8x5v3"]
+[ext_resource type="Script" uid="uid://c8l6nk0lhuxox" path="res://Enemies/enemy_hitbox.gd" id="7_8x5v3"]
+
+[sub_resource type="Resource" id="Resource_47w4p"]
+script = ExtResource("2_0f37c")
+metadata/_custom_type_script = "uid://707pvqd28qmd"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vj4vo"]
 size = Vector2(20, 49)
@@ -101,6 +110,93 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wd5jx"]
 size = Vector2(20, 49)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_kitco"]
+radius = 16.0
+height = 60.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_747nd"]
+atlas = ExtResource("6_8x5v3")
+region = Rect2(0, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eb1hj"]
+atlas = ExtResource("6_8x5v3")
+region = Rect2(16, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2a8e"]
+atlas = ExtResource("6_8x5v3")
+region = Rect2(32, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y6vj7"]
+atlas = ExtResource("6_8x5v3")
+region = Rect2(48, 0, 16, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jd1im"]
+atlas = ExtResource("6_8x5v3")
+region = Rect2(64, 0, 16, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0lnca"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_747nd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eb1hj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q2a8e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y6vj7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jd1im")
+}],
+"loop": 1,
+"name": &"Attack",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_8fh2y"]
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("..:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.4, 0.5917491, 0.8, 1, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_c141s"]
+resource_name = "flashing"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../AnimatedSprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.1666666, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kitco"]
+_data = {
+&"RESET": SubResource("Animation_8fh2y"),
+&"flashing": SubResource("Animation_c141s")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lnca"]
+size = Vector2(38, 47)
+
 [node name="NPC" type="CharacterBody2D" unique_id=1520402596 groups=["NPC"]]
 texture_filter = 1
 position = Vector2(-2, 0)
@@ -109,6 +205,7 @@ collision_mask = 17
 script = ExtResource("1_hhp8s")
 npc_id = "npc_1"
 npc_name = "John"
+dialog_resource = SubResource("Resource_47w4p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525345883]
 position = Vector2(0, 0.5)
@@ -137,3 +234,40 @@ target_position = Vector2(39, 0)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=812960930]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_wd5jx")
+
+[node name="NPCStats" type="Node" parent="." unique_id=263884796]
+script = ExtResource("4_7w3mq")
+health = 50
+
+[node name="AttackBox" type="Area2D" parent="." unique_id=1321908063]
+collision_layer = 5
+collision_mask = 5
+script = ExtResource("5_kb6sb")
+damage = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackBox" unique_id=81614316]
+position = Vector2(8, 3)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_kitco")
+disabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AttackBox" unique_id=129338935]
+position = Vector2(2, 1)
+scale = Vector2(2.66875, 2.5)
+sprite_frames = SubResource("SpriteFrames_0lnca")
+animation = &"Attack"
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=898050454 node_paths=PackedStringArray("stats")]
+collision_layer = 0
+collision_mask = 8
+script = ExtResource("7_8x5v3")
+stats = NodePath("")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Hitbox" unique_id=907762880]
+root_node = NodePath("../../EnemyStats")
+libraries/ = SubResource("AnimationLibrary_kitco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=459945157]
+texture_filter = 1
+position = Vector2(1, -0.5)
+shape = SubResource("RectangleShape2D_0lnca")

@@ -7,53 +7,93 @@ extends CharacterBody2D
 @export var speed: float = 0.0
 @export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
-@export var health := 3
+@onready var _sprite: AnimatedSprite2D = $AttackBox/AnimatedSprite2D
+@onready var enemy_stats: EnemyStats = $NPCStats
+@onready var attack_box: AttackBox = $AttackBox
+@onready var hitbox: Hitbox = $Hitbox
 var attacking := false
 var direction := Vector2.RIGHT
 
-func is_hostile():
-	hostile = true
+# Dialog vars
+@export var dialog_resource: Dialog
+var current_state = "start"
+var current_branch_index = 0
 
-func _physics_process(_delta: float) -> void:
+func _ready():
+	#Load dialog data from JSON file
+	dialog_resource.load_from_json("res://Resources/Dialog/dialog_data.json")
+	enemy_stats.died.connect(_on_died)
+	_sprite.visible = false
+	$Flip/EnemyRay.add_exception(attack_box)
+	$Flip/EnemyRay.add_exception($Hitbox)
 
-		# set the enemy velo based on direction
-	velocity.x = direction.x * speed 
-	
-	# 2. Wall turn-around check
-	if $Flip/WallRay.is_colliding():
+func _physics_process(delta: float) -> void:
+	velocity.x = direction.x * speed
+
+	# Turn around
+	if $Flip/LedgeRay.is_colliding() and not $Flip/LedgeRay.get_collider().is_in_group("Player"):
 		direction *= -1
-		$Flip/WallRay.target_position.x *= -1
-		$AnimatedSprite2D.flip_h = !$AnimatedSprite2D.flip_h
-	
-	# Detects enemy position and attack if collided
-	if $Flip/EnemyRay.is_colliding() and $Flip/EnemyRay.get_collider().is_in_group("Player"):
-		attacking = true
-		direction *= 0
+		$Flip/LedgeRay.target_position.x *= -1
+		$Flip/EnemyRay.target_position.x *= -1
+		$AnimatedSprite2D.flip_h = not $AnimatedSprite2D.flip_h
+		attack_box.position.x *= -1
+		$AttackBox/CollisionShape2D.position.x *= -1
+		_sprite.flip_h = not _sprite.flip_h
+
+	# Attack if the player is detected and kindness too low
+	if hostile:
+		speed = 100.0
+		hitbox.set_deferred("disabled", false)   # enable
+	else:
+		speed = 0.0
+		hitbox.set_deferred("disabled", true)   # disable
+
+	attacking = hostile and $Flip/EnemyRay.is_colliding() and $Flip/EnemyRay.get_collider().is_in_group("Player")
+
+	if attacking:
+		velocity.x = 0
 		$AnimatedSprite2D.play("Attack")
 	else:
-		attacking = false
-	if not attacking:
 		$AnimatedSprite2D.play("Idle")
-		
-	# 3. Gravity (runs only in the air)
-	if (not is_on_floor()):
-		velocity.y += gravity
-		velocity.y = min(terminal_velocity, velocity.y)
+
+	_sprite.visible = attacking
+	$AttackBox/CollisionShape2D.disabled = not attacking
+	if attacking:
+		_sprite.play()
+	else:
+		_sprite.stop()
+
+	# Gravity
+	if not is_on_floor():
+		velocity.y = min(terminal_velocity, velocity.y + gravity * delta)
 	else:
 		velocity.y = 0.0
 	
-	# 4. Apply physics ALWAYS (un-indented outside the if-statement!)
 	move_and_slide()
 
-func _on_hitbox_area_entered(_area: Area2D) -> void:
-	health -= 1
-	print("Enemy Health -1")
-
-	if (health <= 0) :
-		
-		print("Enemy Beaten!")
-		
-		queue_free()
+func _on_died() -> void:
+	queue_free()
 
 func start_dialog() -> void:
-	print("Yo fucker wazzup")
+	var npc_dialogs = dialog_resource.get_npc_dialog(npc_id)
+	if npc_dialogs.is_empty():
+		return
+	#todo: show dialog box
+ 
+# Get current branch dialog
+func get_current_dialog():
+	var npc_dialogs = dialog_resource.get_npc_dialog(npc_id)
+	if current_branch_index < npc_dialogs.size():
+		for dialog in npc_dialogs[current_branch_index]["dialogs"]:
+			if dialog["state"] == current_state:
+				return dialog
+	return null
+
+# Update dialog branch so can move to next avail branch in dialog tree
+func set_dialog_tree(branch_index):
+	current_branch_index = branch_index
+	current_state = "start"
+
+# Update dialog state
+func set_dialog_state(state):
+	current_state = state

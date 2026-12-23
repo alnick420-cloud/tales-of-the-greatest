@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btt8jfo18y5ps"]
 
 [ext_resource type="Texture2D" uid="uid://7en3bx823ycq" path="res://Shopkeeper/Gipsy spritesheet.png" id="1_g7m3s"]
+[ext_resource type="Script" uid="uid://wow8aqnsbvlg" path="res://Shopkeeper/shopkeeper.gd" id="1_sumjs"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pd2g6"]
 atlas = ExtResource("1_g7m3s")
@@ -161,6 +162,7 @@ size = Vector2(43, 39)
 [node name="Shopkeeper" type="StaticBody2D" unique_id=599388898 groups=["Shopkeeper"]]
 texture_filter = 1
 collision_layer = 17
+script = ExtResource("1_sumjs")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1013381977]
 sprite_frames = SubResource("SpriteFrames_0f37c")

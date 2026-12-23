@@ -6,7 +6,6 @@ var animation_player: AnimationPlayer
 
 func _ready() -> void:
 	area_entered.connect(_on_area_entered)
-
 	var found := get_parent().find_children("*", "AnimationPlayer")
 	if not found.is_empty():
 		animation_player = found[0]
