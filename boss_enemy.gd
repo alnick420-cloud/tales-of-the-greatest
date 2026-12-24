@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed: float = 50.0
+@export var speed: float = 70.0
 @export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
 @export var walk_time := Vector2(1.0, 5.0)   # min, max seconds
@@ -13,7 +13,7 @@ extends CharacterBody2D
 @export var explosion_hit_frames: Array[int] = [9]  # set to your frame
 @export var third_hit_frames: Array[int] = [5]      # set to your frame
 
-@onready var enemy_stats: EnemyStats = $EnemyStats
+@onready var boss_stats: BossStats = $BossStats
 @onready var flip: Node2D = $Flip
 @onready var ledge_ray: RayCast2D = $Flip/LedgeRay
 @onready var wall_ray: RayCast2D = $Flip/WallRay
@@ -33,6 +33,7 @@ var state_time := 3.0
 var direction := 1
 var turn_left := 0.0
 var current_attack := {}   # empty = not attacking
+var last_attack := {}
 var cooldown_left := 0.0
 
 func make_attack(box: Area2D, hits: Array[int]) -> Dictionary:
@@ -44,8 +45,8 @@ func make_attack(box: Area2D, hits: Array[int]) -> Dictionary:
 	}
 
 func _ready() -> void:
-	enemy_stats.died.connect(_on_died)
-	enemy_ray.add_exception($Hitbox)
+	boss_stats.died.connect(_on_died)
+	enemy_ray.add_exception($BossHitbox)
 	death_sprite.visible = false
 
 	for attack in attacks:
@@ -106,7 +107,10 @@ func _physics_process(delta: float) -> void:
 
 
 func start_attack() -> void:
-	current_attack = attacks.pick_random()
+	var choices := attacks.filter(func(a): return a["box"] != last_attack.get("box"))
+	current_attack = choices.pick_random()
+	last_attack = current_attack
+
 	var sprite: AnimatedSprite2D = current_attack["sprite"]
 	sprite.set_frame_and_progress(0, 0.0)
 	sprite.play()
@@ -147,7 +151,7 @@ func _on_died() -> void:
 		attack["shape"].set_deferred("disabled", true)
 		attack["sprite"].stop()
 		attack["sprite"].visible = false
-	$Hitbox/CollisionShape2D.set_deferred("disabled", true)
+	$BossHitbox/CollisionShape2D.set_deferred("disabled", true)
 	$CollisionShape2D.set_deferred("disabled", true)
 
 	idle_sprite.visible = false
