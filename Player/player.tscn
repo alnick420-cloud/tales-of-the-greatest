@@ -579,7 +579,6 @@ position = Vector2(7, -15)
 collision_layer = 5
 collision_mask = 3
 script = ExtResource("1_l8h54")
-SPEED = 200
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1912135054]
 position = Vector2(-6.5, 15)
@@ -665,7 +664,6 @@ collision_mask = 16
 collide_with_areas = true
 
 [node name="LedgeRay2D" type="RayCast2D" parent="Flip" unique_id=652168017]
-enabled = false
 collision_mask = 16
 collide_with_areas = true
 

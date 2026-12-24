@@ -7,8 +7,9 @@ extends Control
 @onready var quest_objectives: VBoxContainer = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestObjectives
 @onready var quest_rewards: VBoxContainer = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestRewards
 
+
 var selected_quest: Quest = null
-var quest_manager: Node = null
+var quest_manager
 
 func _ready():
 	panel.visible = false
@@ -35,8 +36,8 @@ func update_quest_lists():
 	var active_quests = get_parent().get_active_quests()
 	if active_quests.size() == 0:
 		clear_quest_details()
-		# Global.player.selected_quest = null
-		# Global.player.update_quest_tracker(null)
+		Global.player.selected_quest = null
+		Global.player.update_quest_tracker(null)
 	else: 
 		for quest in active_quests:
 			var button = Button.new()
@@ -44,10 +45,12 @@ func update_quest_lists():
 			button.text = quest.quest_name
 			button.pressed.connect(_on_quest_selected.bind(quest))
 			quest_list.add_child(button)
-		
+	# Update quest tracker
+	Global.player.update_quest_tracker(selected_quest)	
 
 func _on_quest_selected(quest: Quest):
 	selected_quest = quest
+	Global.player.selected_quest = quest
 	#Populate details
 	quest_title.text = quest.quest_name
 	quest_description.text = quest.quest_description
@@ -108,12 +111,5 @@ func _on_objectives_updated(quest_id: String, objectives_id: String):
 	else:
 		update_quest_lists()
 		
-		
-		
-		
-		
-		
-		
-		
-		
-		
+func _on_close_button_pressed() -> void:
+	show_hide_log()

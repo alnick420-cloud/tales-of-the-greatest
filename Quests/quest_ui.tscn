@@ -104,7 +104,7 @@ vertical_alignment = 1
 [node name="QuestDescription" type="Label" parent="CanvasLayer/Panel/Contents/Details/QuestDetails" unique_id=2135357020]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "Description"
+text = "Quest Description"
 
 [node name="QuestObjectives" type="VBoxContainer" parent="CanvasLayer/Panel/Contents/Details/QuestDetails" unique_id=2034241896]
 layout_mode = 2
@@ -126,3 +126,5 @@ theme_override_font_sizes/font_size = 10
 text = "X"
 icon_alignment = 1
 expand_icon = true
+
+[connection signal="pressed" from="CanvasLayer/Panel/CloseButton" to="." method="_on_close_button_pressed"]

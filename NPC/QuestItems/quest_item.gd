@@ -9,5 +9,3 @@ extends Area2D
 func _process(_delta: float) -> void:
 	item_id = "2"
 	
-func start_interact() -> void:
-	print("I'm an item!")
