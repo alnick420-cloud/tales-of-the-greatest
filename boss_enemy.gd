@@ -155,5 +155,7 @@ func _on_died() -> void:
 	death_sprite.visible = true
 	death_sprite.play()
 
+	
 	await death_sprite.animation_finished
+	Global.player.player_stats.lose_kindness(20)
 	queue_free()

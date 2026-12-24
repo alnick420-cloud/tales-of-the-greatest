@@ -18,12 +18,20 @@ class_name Player extends CharacterBody2D
 @export var facing := 1
 @export var can_move = true
 @export var damage_interval: float = 1.0
+@onready var health_bar: Sprite2D = $HUD/HealthBar
+@onready var kindness_bar: Sprite2D = $HUD/KindnessBar
+
 var hurt_cooldown := 0.0
 const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
 	texture_button.disabled = true
+	player_stats.health_changed.connect(_on_health_changed)
+	_on_health_changed(player_stats.HEALTH, player_stats.max_health)
+	player_stats.died.connect(_on_died)
+	player_stats.kindness_changed.connect(_on_kindness_changed)
+	_on_kindness_changed(player_stats.kindness, player_stats.max_kindness)
 
 func _process(_delta: float) -> void:
 	
@@ -119,6 +127,13 @@ func _input(event) -> void:
 					print("This is an item")
 					target.start_interact()
 
+func _on_health_changed(current: int, maximum: int) -> void:
+	health_bar.frame = 4 - ceili(float(current) / maximum * 4)
+	
+
+func _on_kindness_changed(current: int, maximum: int) -> void:
+	kindness_bar.frame = 3 - ceili(float(current) / maximum * 3)
+
 
 func _on_died() -> void:
-	get_tree().reload_current_scene()
+	get_tree().reload_current_scene.call_deferred()
