@@ -35,7 +35,7 @@ func update_quest(quest_id: String, state: String):
 #Get selected quest
 func get_active_quests() -> Array:
 	var active_quests = []
-	for quest in quests.value():
+	for quest in quests.values():
 		if quest.state == "in_progress":
 			active_quests.append(quest)
 	return active_quests

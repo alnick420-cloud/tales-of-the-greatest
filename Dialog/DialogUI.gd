@@ -7,6 +7,9 @@ class_name DialogUI extends Control
 
 
 func _ready():
+	dialog_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dialog_text.custom_minimum_size.x = 300
+	dialog_text.custom_maximum_size.x = 600
 	hide_dialog()
 
 func show_dialog(speaker, text, options):
