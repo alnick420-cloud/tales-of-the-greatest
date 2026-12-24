@@ -54,6 +54,7 @@ func _process(_delta: float) -> void:
 				print(area.owner.name, " dealt ", area.damage, " damage")
 				hurt_cooldown = damage_interval
 				break
+	
 	if can_move:
 		var direction := Input.get_axis("move_left", "move_right")
 		

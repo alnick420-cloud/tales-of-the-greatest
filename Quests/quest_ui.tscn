@@ -25,6 +25,7 @@ metadata/_edit_use_anchors_ = true
 layer = 2
 
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=87600862]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -105,6 +106,7 @@ vertical_alignment = 1
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Quest Description"
+autowrap_mode = 3
 
 [node name="QuestObjectives" type="VBoxContainer" parent="CanvasLayer/Panel/Contents/Details/QuestDetails" unique_id=2034241896]
 layout_mode = 2

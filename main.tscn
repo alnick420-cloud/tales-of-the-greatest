@@ -17,6 +17,7 @@
 [ext_resource type="Script" uid="uid://cvfg6lwf3r2j8" path="res://Resources/Quest/Rewards.gd" id="12_cegan"]
 [ext_resource type="PackedScene" uid="uid://iy3k4uxvndns" path="res://NPC/QuestItems/quest_item_2.tscn" id="12_dg77c"]
 [ext_resource type="Texture2D" uid="uid://bympyse276pm" path="res://assets/Miscellaneous/Assets/Icons/icon18.png" id="14_vivmo"]
+[ext_resource type="Texture2D" uid="uid://c3hayh001whox" path="res://assets/Map/Parallax_Backgrounds_Plains/0.png" id="18_074og"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("4_1bvp3")
@@ -1561,3 +1562,16 @@ position = Vector2(1257, -16)
 position = Vector2(1396, 45)
 item_id = "item_key"
 item_icon = ExtResource("14_vivmo")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1228709482]
+show_behind_parent = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -167.0
+offset_top = -275.0
+offset_right = 1488.0
+offset_bottom = 226.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_074og")
