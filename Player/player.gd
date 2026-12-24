@@ -11,6 +11,7 @@ class_name Player extends CharacterBody2D
 @onready var ledge_ray: RayCast2D = $Flip/LedgeRay2D
 @onready var icon: TextureRect = $HUD/Coins/Icon
 @onready var amount: Label = $HUD/Coins/Amount
+@onready var quest_manager: Node2D = $QuestManager
 @onready var quest_tracker: ColorRect = $HUD/QuestTracker
 @onready var title: Label = $HUD/QuestTracker/Details/Title
 @onready var objectives: VBoxContainer = $HUD/QuestTracker/Details/Objectives
@@ -26,6 +27,7 @@ const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
+	quest_tracker.visible = false
 	texture_button.disabled = true
 	player_stats.health_changed.connect(_on_health_changed)
 	_on_health_changed(player_stats.HEALTH, player_stats.max_health)

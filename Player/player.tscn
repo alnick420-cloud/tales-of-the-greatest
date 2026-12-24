@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://bbhupsiqcakik" path="res://UI/Book_open_64x64.png" id="20_7emwf"]
 [ext_resource type="Texture2D" uid="uid://bbsane1fms3m6" path="res://UI/Health Bars/16x64 Red Simple Healthbar.png" id="21_7emwf"]
 [ext_resource type="Texture2D" uid="uid://btypsevg7bumr" path="res://UI/Health Bars/Changing Healthbar with Changing Heart.png" id="22_hshwv"]
+[ext_resource type="PackedScene" uid="uid://43u055ny1at2" path="res://Quests/quest_manager.tscn" id="23_gpjlu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gwnis"]
 size = Vector2(23, 50)
@@ -775,3 +776,5 @@ scale = Vector2(1.96875, 2.0000007)
 texture = ExtResource("22_hshwv")
 centered = false
 vframes = 4
+
+[node name="QuestManager" parent="." unique_id=1063192294 instance=ExtResource("23_gpjlu")]
