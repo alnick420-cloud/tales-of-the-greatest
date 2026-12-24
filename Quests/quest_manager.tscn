@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://43u055ny1at2"]
+
+[ext_resource type="Script" uid="uid://clblwb1fsctdl" path="res://Quests/QuestManager.gd" id="1_rknrf"]
+[ext_resource type="PackedScene" uid="uid://cao8y3jy4gsih" path="res://Quests/quest_ui.tscn" id="1_ukr78"]
+
+[node name="QuestManager" type="Node2D" unique_id=1063192294]
+script = ExtResource("1_rknrf")
+
+[node name="QuestUI" parent="." unique_id=397351304 instance=ExtResource("1_ukr78")]
