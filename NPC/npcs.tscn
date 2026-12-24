@@ -3,8 +3,11 @@
 [ext_resource type="Script" uid="uid://0sgtx24sv5vi" path="res://NPC/npcs.gd" id="1_hhp8s"]
 [ext_resource type="Script" uid="uid://707pvqd28qmd" path="res://Dialog/Dialog.gd" id="2_0f37c"]
 [ext_resource type="Texture2D" uid="uid://bj703j28cgl7v" path="res://NPC/Sprites/SHADOW Series - The Free Assets/SHADOW Series - The Blind Huntress/Sprite Sheet/1. Idle 48 x 48.png" id="2_47w4p"]
+[ext_resource type="Script" uid="uid://ctrkvsiprynsc" path="res://Resources/Quest/Quest.gd" id="3_k28mq"]
 [ext_resource type="Script" uid="uid://3yt88ptmiw24" path="res://Enemies/enemy_stats.gd" id="4_7w3mq"]
+[ext_resource type="Script" uid="uid://cf103neogyyh6" path="res://Resources/Quest/Objectives.gd" id="4_c4vq3"]
 [ext_resource type="Script" uid="uid://da3wdwowamajr" path="res://Player/AttackBox.gd" id="5_kb6sb"]
+[ext_resource type="Script" uid="uid://cvfg6lwf3r2j8" path="res://Resources/Quest/Rewards.gd" id="5_p5vck"]
 [ext_resource type="Texture2D" uid="uid://v7uan3fdpyxf" path="res://NPC/Sprites/SHADOW Series - The Blind Huntress/Sprite Sheet/10 - attack 1.png" id="6_kitco"]
 [ext_resource type="Script" uid="uid://c8l6nk0lhuxox" path="res://Enemies/enemy_hitbox.gd" id="7_8x5v3"]
 [ext_resource type="PackedScene" uid="uid://bxqgwlnld6835" path="res://Dialog/dialog_manager.tscn" id="8_kitco"]
@@ -12,6 +15,20 @@
 [sub_resource type="Resource" id="Resource_47w4p"]
 script = ExtResource("2_0f37c")
 metadata/_custom_type_script = "uid://707pvqd28qmd"
+
+[sub_resource type="Resource" id="Resource_0lnca"]
+script = ExtResource("4_c4vq3")
+metadata/_custom_type_script = "uid://cf103neogyyh6"
+
+[sub_resource type="Resource" id="Resource_2qbp5"]
+script = ExtResource("5_p5vck")
+metadata/_custom_type_script = "uid://cvfg6lwf3r2j8"
+
+[sub_resource type="Resource" id="Resource_kitco"]
+script = ExtResource("3_k28mq")
+objectives = Array[ExtResource("4_c4vq3")]([SubResource("Resource_0lnca")])
+rewards = Array[ExtResource("5_p5vck")]([SubResource("Resource_2qbp5")])
+metadata/_custom_type_script = "uid://ctrkvsiprynsc"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vj4vo"]
 size = Vector2(20, 49)
@@ -186,6 +203,7 @@ script = ExtResource("1_hhp8s")
 npc_id = "npc_1"
 npc_name = "John"
 dialog_resource = SubResource("Resource_47w4p")
+quests = Array[ExtResource("3_k28mq")]([SubResource("Resource_kitco")])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1525345883]
 position = Vector2(0, 0.5)
@@ -225,7 +243,6 @@ visible = false
 collision_layer = 5
 collision_mask = 5
 script = ExtResource("5_kb6sb")
-damage = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackBox" unique_id=81614316]
 position = Vector2(8, 3)
