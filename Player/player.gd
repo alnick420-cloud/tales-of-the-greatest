@@ -42,7 +42,7 @@ func _process(_delta: float) -> void:
 		for area in $Hitbox.get_overlapping_areas():
 			if area is AttackBox and area.get_parent() != self:
 				player_stats.take_damage(area.damage)
-				print(area.get_parent().name, " dealt ", area.damage, " damage")
+				print(area.owner.name, " dealt ", area.damage, " damage")
 				hurt_cooldown = damage_interval
 				break
 	if can_move:

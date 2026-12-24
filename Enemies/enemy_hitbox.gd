@@ -12,6 +12,8 @@ func _ready() -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
+	if owner.is_ancestor_of(area):
+		return   # ignore the boss's own attacks
 	print("Enemy hitbox touched by: ", area.name, " (", area.owner.name, ")")
 	# Ignore your own attack box
 	if not area is AttackBox or area.owner == owner:
