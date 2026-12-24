@@ -8,6 +8,8 @@
 [node name="QuestItem" type="Area2D" unique_id=355121571 groups=["Items"]]
 collision_layer = 16
 script = ExtResource("1_k0sp1")
+item_id = "item_potion"
+item_quantity = 10
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=972696397]
 texture_filter = 1

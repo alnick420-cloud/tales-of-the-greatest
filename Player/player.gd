@@ -14,11 +14,11 @@ class_name Player extends CharacterBody2D
 @onready var quest_manager: Node2D = $QuestManager
 @onready var quest_tracker: ColorRect = $HUD/QuestTracker
 @onready var title: Label = $HUD/QuestTracker/Details/Title
-@onready var objectives: VBoxContainer = $HUD/QuestTracker/Details/Objectives
+@onready var objectives = $HUD/QuestTracker/Details/Objectives
 @onready var texture_button: TextureButton = $HUD/TextureButton
 @export var facing := 1
 @export var can_move = true
-@export var damage_interval: float = 1.0
+@export var damage_interval: float = 0.5
 @onready var health_bar: Sprite2D = $HUD/HealthBar
 @onready var kindness_bar: Sprite2D = $HUD/KindnessBar
 
@@ -49,6 +49,7 @@ func _process(_delta: float) -> void:
 	if hurt_cooldown <= 0.0:
 		for area in $Hitbox.get_overlapping_areas():
 			if area is AttackBox and area.get_parent() != self:
+				$AnimatedSprite2D.play("Hurt")
 				player_stats.take_damage(area.damage)
 				print(area.owner.name, " dealt ", area.damage, " damage")
 				hurt_cooldown = damage_interval
@@ -133,7 +134,7 @@ func _input(event) -> void:
 					can_move = false
 					target.start_dialog()
 					check_quest_objectives(target.npc_id, "talk_to")
-				if target.is_in_group("Items"):
+				elif target.is_in_group("Items"):
 					#check if item is needed for quest
 					if is_item_needed(target.item_id):
 						check_quest_objectives(target.item_id, "collection", target.item_quantity)
@@ -156,7 +157,7 @@ func _on_kindness_changed(current: int, maximum: int) -> void:
 func is_item_needed(item_id: String) -> bool:
 	if selected_quest != null:
 		for objective in selected_quest.objectives:
-			if objective.target_id == item_id and objectives.target_type == "collection" and not objective.is_completed:
+			if objective.target_id == item_id and objective.target_type == "collection" and not objective.is_completed:
 				return true
 	return false
 
@@ -167,7 +168,7 @@ func check_quest_objectives(target_id: String, target_type: String, quantity: in
 		return
 	var objective_updated = false
 	for objective in selected_quest.objectives:
-		if objective.target_id == target_id and objectives.target_type == target_type and not objective.is_completed:
+		if objective.target_id == target_id and objective.target_type == target_type and not objective.is_completed:
 			print("Completing objective for quest: ", selected_quest.quest_name)
 			selected_quest.complete_objective(objective.id, quantity)
 			objective_updated = true
@@ -226,8 +227,6 @@ func _on_objective_updated(quest_id: String, objective_id: String):
 	if selected_quest and selected_quest.quest_id == quest_id:
 		update_quest_tracker(selected_quest)
 
-
-
-
+#Death, reload the main scene
 func _on_died() -> void:
 	get_tree().reload_current_scene.call_deferred()

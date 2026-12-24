@@ -3,10 +3,9 @@ extends Control
 @onready var panel: Panel = $CanvasLayer/Panel
 @onready var quest_list: VBoxContainer = $CanvasLayer/Panel/Contents/Details/QuestList
 @onready var quest_title: Label = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestTitle
-@onready var quest_description: Label = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestDescription
-@onready var quest_objectives: VBoxContainer = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestObjectives
+@onready var quest_description = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestDescription
+@onready var quest_objectives: VBoxContainer = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestObjectives 
 @onready var quest_rewards: VBoxContainer = $CanvasLayer/Panel/Contents/Details/QuestDetails/QuestRewards
-
 
 var selected_quest: Quest = null
 var quest_manager
@@ -57,9 +56,9 @@ func _on_quest_selected(quest: Quest):
 	
 	#Populate objectives
 	for child in quest_objectives.get_children():
-		quest_objectives.remove_child(child)
+		child.queue_free()
 		
-	for objective in quest_objectives:
+	for objective in quest.get("objectives"):
 		var label = Label.new()
 		label.add_theme_font_size_override("font_size", 15)
 		if objective.target_type == "collection":

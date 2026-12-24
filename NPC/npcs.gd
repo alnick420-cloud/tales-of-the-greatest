@@ -40,7 +40,7 @@ func _ready():
 	$Flip/EnemyRay.add_exception($Hitbox)
 	#Get quest manager
 	quest_manager = Global.player.quest_manager
-	print("NPC Ready. QUests loaded: ", quests.size())
+	print("NPC Ready. Quests loaded: ", quests.size())
 	
 
 func _physics_process(delta: float) -> void:
@@ -93,7 +93,15 @@ func _physics_process(delta: float) -> void:
 func _on_died() -> void:
 	queue_free()
 
+func face_player():
+	#Use this if the npc by default faces RIGHT, else reverse the logic < to >
+	var player = get_tree().get_first_node_in_group("Player")
+	if player == null:
+		return
+	_sprite.flip_h = player.global_position.x < global_position.x
+
 func start_dialog():
+	face_player()
 	var npc_dialogs = dialog_resource.get_npc_dialog(npc_id)
 	if npc_dialogs.is_empty():
 		return

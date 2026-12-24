@@ -10,7 +10,13 @@
 [ext_resource type="PackedScene" uid="uid://bwpwdbbs1isn5" path="res://NPC/npcs.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://btt8jfo18y5ps" path="res://Shopkeeper/shopkeeper.tscn" id="8_5vw27"]
 [ext_resource type="PackedScene" uid="uid://ce2bs4mndo8dg" path="res://NPC/QuestItems/quest_item.tscn" id="10_4c57u"]
+[ext_resource type="Script" uid="uid://ctrkvsiprynsc" path="res://Resources/Quest/Quest.gd" id="10_yaehf"]
+[ext_resource type="Script" uid="uid://cf103neogyyh6" path="res://Resources/Quest/Objectives.gd" id="11_074og"]
 [ext_resource type="PackedScene" uid="uid://0bo7wqs7hlhn" path="res://boss_enemy.tscn" id="11_efxa6"]
+[ext_resource type="Texture2D" uid="uid://cpsjaebpas6w4" path="res://assets/Miscellaneous/Assets/Icons/icon1.png" id="11_w48qg"]
+[ext_resource type="Script" uid="uid://cvfg6lwf3r2j8" path="res://Resources/Quest/Rewards.gd" id="12_cegan"]
+[ext_resource type="PackedScene" uid="uid://iy3k4uxvndns" path="res://NPC/QuestItems/quest_item_2.tscn" id="12_dg77c"]
+[ext_resource type="Texture2D" uid="uid://bympyse276pm" path="res://assets/Miscellaneous/Assets/Icons/icon18.png" id="14_vivmo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
 texture = ExtResource("4_1bvp3")
@@ -1449,6 +1455,65 @@ physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_lquwl")
 sources/1 = SubResource("TileSetAtlasSource_4c57u")
 
+[sub_resource type="Resource" id="Resource_2cqfq"]
+script = ExtResource("11_074og")
+id = "npc_talk_01"
+description = "Talk to the Not-so-blind Huntress"
+target_id = "npc_2"
+target_type = "talk_to"
+objective_dialog = "The potions can be found right behind that wandering Giant just over there."
+metadata/_custom_type_script = "uid://cf103neogyyh6"
+
+[sub_resource type="Resource" id="Resource_yaehf"]
+script = ExtResource("11_074og")
+id = "obj_collect_01"
+description = "Collect 5 Magical Potions"
+target_id = "item_potion"
+target_type = "collection"
+required_quantity = 5
+metadata/_custom_type_script = "uid://cf103neogyyh6"
+
+[sub_resource type="Resource" id="Resource_074og"]
+script = ExtResource("12_cegan")
+reward_type = "coins"
+reward_amount = 50
+metadata/_custom_type_script = "uid://cvfg6lwf3r2j8"
+
+[sub_resource type="Resource" id="Resource_vivmo"]
+script = ExtResource("10_yaehf")
+quest_id = "npc_quest_01"
+quest_name = "Happy Days"
+quest_description = "Talk to the Not-so-blind Huntress about the magical potions"
+unlock_id = "npc_1_1"
+objectives = Array[ExtResource("11_074og")]([SubResource("Resource_2cqfq"), SubResource("Resource_yaehf")])
+rewards = Array[ExtResource("12_cegan")]([SubResource("Resource_074og")])
+metadata/_custom_type_script = "uid://ctrkvsiprynsc"
+
+[sub_resource type="Resource" id="Resource_cegan"]
+script = ExtResource("11_074og")
+id = "talk_npc_1"
+description = "Talk to the Blind Huntress"
+target_id = "npc_1"
+target_type = "talk_to"
+objective_dialog = "No... uhh, I ate the damn thing, I was hungry"
+metadata/_custom_type_script = "uid://cf103neogyyh6"
+
+[sub_resource type="Resource" id="Resource_ryguw"]
+script = ExtResource("12_cegan")
+reward_type = "coins"
+reward_amount = 5
+metadata/_custom_type_script = "uid://cvfg6lwf3r2j8"
+
+[sub_resource type="Resource" id="Resource_82xsv"]
+script = ExtResource("10_yaehf")
+quest_id = "npc_2_quest_1"
+quest_name = "Rotten Wood"
+quest_description = "Ask the Blind Huntress if she sold the wood"
+unlock_id = "npc_2_1"
+objectives = Array[ExtResource("11_074og")]([SubResource("Resource_cegan")])
+rewards = Array[ExtResource("12_cegan")]([SubResource("Resource_ryguw")])
+metadata/_custom_type_script = "uid://ctrkvsiprynsc"
+
 [node name="Main" type="Node2D" unique_id=1075180059]
 position = Vector2(-1, 0)
 
@@ -1475,15 +1540,24 @@ position = Vector2(130, 47)
 position = Vector2(492, 24)
 
 [node name="NPC" parent="." unique_id=1520402596 instance=ExtResource("7_272bh")]
-position = Vector2(-34, 18)
+position = Vector2(293, 32)
+npc_name = "Blind Huntress"
+quests = Array[ExtResource("10_yaehf")]([SubResource("Resource_vivmo")])
 
 [node name="NPC2" parent="." unique_id=1110201906 instance=ExtResource("7_272bh")]
 position = Vector2(419, 39)
 npc_id = "npc_2"
-npc_name = "johny"
+npc_name = "Not-so-blind Huntress"
+quests = Array[ExtResource("10_yaehf")]([SubResource("Resource_82xsv")])
 
 [node name="QuestItem" parent="." unique_id=355121571 instance=ExtResource("10_4c57u")]
-position = Vector2(35, 53)
+position = Vector2(358, 53)
+item_icon = ExtResource("11_w48qg")
 
 [node name="BossEnemy" parent="." unique_id=453349270 instance=ExtResource("11_efxa6")]
 position = Vector2(1257, -16)
+
+[node name="QuestItem2" parent="." unique_id=244853753 instance=ExtResource("12_dg77c")]
+position = Vector2(1396, 45)
+item_id = "item_key"
+item_icon = ExtResource("14_vivmo")
