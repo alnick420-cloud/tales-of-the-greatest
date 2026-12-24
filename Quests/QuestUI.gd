@@ -16,7 +16,7 @@ func _ready():
 	#QUest manager/UI connection
 	quest_manager = get_parent()
 	quest_manager.quest_updated.connect(_on_quest_updated)
-	quest_manager.objective_updated(_on_objectives_updated)
+	quest_manager.objective_updated.connect(_on_objectives_updated)
 
 # show/hide quest log
 func show_hide_log():

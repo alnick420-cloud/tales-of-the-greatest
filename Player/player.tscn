@@ -728,13 +728,20 @@ theme_override_constants/separation = 7
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6862745, 0.80784315, 0.95686275, 1)
 theme_override_font_sizes/font_size = 12
-text = "Title"
+text = "A helping hand!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Objectives" type="VBoxContainer" parent="HUD/QuestTracker/Details" unique_id=1841503144]
 layout_mode = 2
 size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="HUD/QuestTracker/Details/Objectives" unique_id=2108642914]
+layout_mode = 2
+text = "Slay 1 Skeleton
+0/1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TextureButton" type="TextureButton" parent="HUD" unique_id=1807262939]
 anchors_preset = 4

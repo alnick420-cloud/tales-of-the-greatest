@@ -27,7 +27,7 @@ const RAY_LENGTH := 50
 
 func _ready():
 	Global.player = self
-	quest_tracker.visible = false
+	quest_tracker.visible = true
 	texture_button.disabled = true
 	player_stats.health_changed.connect(_on_health_changed)
 	_on_health_changed(player_stats.HEALTH, player_stats.max_health)
