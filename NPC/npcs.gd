@@ -7,12 +7,17 @@ extends CharacterBody2D
 @export var speed: float = 0.0
 @export var gravity: float = 400.0
 @export var terminal_velocity: float = 500.0
+@onready var player_stats: PlayerStats
 @onready var _sprite: AnimatedSprite2D = $AttackBox/AnimatedSprite2D
 @onready var enemy_stats: EnemyStats = $NPCStats
 @onready var attack_box: AttackBox = $AttackBox
 @onready var hitbox: Hitbox = $Hitbox
 var attacking := false
 var direction := Vector2.RIGHT
+
+#Kindness interaction vars
+@export var quest_kindness: int
+@export var friendly_kindness: int
 
 # Dialog vars
 @export var dialog_resource: Dialog
@@ -31,6 +36,7 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	velocity.x = direction.x * speed
+	
 
 	# Turn around
 	if $Flip/LedgeRay.is_colliding() and not $Flip/LedgeRay.get_collider().is_in_group("Player"):
@@ -46,11 +52,13 @@ func _physics_process(delta: float) -> void:
 	if hostile:
 		speed = 100.0
 		hitbox.set_deferred("disabled", false)   # enable
+		$Flip/EnemyRay.set_deferred("disabled", false)
 	else:
 		speed = 0.0
 		hitbox.set_deferred("disabled", true)   # disable
+		$Flip/EnemyRay.set_deferred("disabled", true)
 
-	attacking = hostile and $Flip/EnemyRay.is_colliding() and $Flip/EnemyRay.get_collider().is_in_group("Player")
+	attacking = $Flip/EnemyRay.is_colliding() and $Flip/EnemyRay.get_collider().is_in_group("Player")
 
 	if attacking:
 		velocity.x = 0

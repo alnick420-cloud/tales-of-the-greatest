@@ -662,6 +662,7 @@ collision_mask = 16
 collide_with_areas = true
 
 [node name="LedgeRay2D" type="RayCast2D" parent="Flip" unique_id=652168017]
+enabled = false
 collision_mask = 16
 collide_with_areas = true
 
