@@ -205,7 +205,7 @@ func update_quest_tracker(quest: Quest):
 		for objective in quest.objectives:
 			var label = Label.new()
 			label.text = objective.description
-			label.add_theme_font_size_override("font_size", 15)
+			label.add_theme_font_size_override("font_size", 12)
 			
 			if objective.is_completed:
 				label.add_theme_color_override("font_color", Color(0,1,0))

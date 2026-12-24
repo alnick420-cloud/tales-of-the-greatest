@@ -40,7 +40,7 @@ func update_quest_lists():
 	else: 
 		for quest in active_quests:
 			var button = Button.new()
-			button.add_theme_font_size_override("font_size", 15)
+			button.add_theme_font_size_override("font_size", 12)
 			button.text = quest.quest_name
 			button.pressed.connect(_on_quest_selected.bind(quest))
 			quest_list.add_child(button)
@@ -60,7 +60,7 @@ func _on_quest_selected(quest: Quest):
 		
 	for objective in quest.get("objectives"):
 		var label = Label.new()
-		label.add_theme_font_size_override("font_size", 15)
+		label.add_theme_font_size_override("font_size", 12)
 		if objective.target_type == "collection":
 			label.text = objective.description + "(" + str(objective.collected_quantity) + "/" + str(objective.required_quantity) + ")"
 		else:
@@ -78,7 +78,7 @@ func _on_quest_selected(quest: Quest):
 	
 	for reward in quest.rewards:
 		var label = Label.new()
-		label.add_theme_font_size_override("font_size", 15)
+		label.add_theme_font_size_override("font_size", 12)
 		label.add_theme_color_override("font_color", Color(0.8,0.8,0))
 		label.text = "Rewards: " + reward.reward_type.capitalize() + ": " + str(reward.reward_amount)
 		quest_rewards.add_child(label)
